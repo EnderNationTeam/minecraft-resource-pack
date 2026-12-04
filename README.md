@@ -1,9 +1,7 @@
-# 🎉 EnderNation-Resource-Pack
+<h1 align="center">🎉 EnderNation-Resource-Pack</h1>
+<p align="center">Das offizielle Resource-Pack des EnderNation-Servers für Minecraft Java Edition und – über GeyserMC – Bedrock Edition</p>
 
 [![Release](https://img.shields.io/github/v/release/EnderNationTeam/minecraft-resource-pack?label=Release&style=for-the-badge)](https://github.com/EnderNationTeam/minecraft-resource-pack/releases)
-
-Das offizielle Resource-Pack des EnderNation-Servers für Minecraft Java Edition und – über GeyserMC – für
-die Bedrock Edition: Waffen, Sounds, Schriftzeichen und Oberflächen für das Spielen auf EnderNation.
 
 ## 📥 Download (Java Edition)
 
@@ -19,29 +17,29 @@ die Bedrock Edition: Waffen, Sounds, Schriftzeichen und Oberflächen für das Sp
 
 ## 📱 Bedrock Edition
 
-Jedes Release enthält zusätzlich `EnderNation-ResourcePack-Bedrock.mcpack` und `geyser_mappings.json`.
-Beide sind für den Server (GeyserMC) bestimmt.
+Jedes Release enthält zusätzlich `EnderNation-ResourcePack-Bedrock.mcpack` und `geyser_mappings.json` für den
+Server (GeyserMC).
 
 ## ⚠️ Hinweis
 
-Dieses Resource-Pack wurde speziell für den EnderNation-Server entwickelt. Auf anderen Servern funktioniert
-es möglicherweise nicht wie gewünscht.
+Das Pack ist für den EnderNation-Server gemacht; auf anderen Servern funktioniert es womöglich nicht wie gewünscht.
 
-## 📁 Ordnerstruktur
+## 📋 Voraussetzungen (Entwicklung)
 
-| Ordner      | Inhalt                                                                   |
-| ----------- | ------------------------------------------------------------------------ |
-| `java/`     | Resource-Pack für die Java Edition                                       |
-| `bedrock/`  | Resource-Pack für die Bedrock Edition                                    |
-| `geysermc/` | Item-Mappings für GeyserMC                                               |
-| `schemas/`  | JSON-Schemas für `pnpm test` und die Editor-Prüfung (`.vscode/`)         |
-| `scripts/`  | Hilfsskripte, z. B. Bedrock-Schriftzeichen aus der Java-Schrift erzeugen |
+Node.js ab 22.11 und pnpm ab 10.15; für `pnpm generate:glyph:e2` zusätzlich python3 und ImageMagick.
 
-## 🛠️ Entwicklung
+## 🛠️ Klonen und Prüfen
 
-Node.js und pnpm; `pnpm install`, danach `pnpm test` (JSON-Prüfung gegen `schemas/`). Details, Commit-Format
-und Branches: [CONTRIBUTING.md](CONTRIBUTING.md). Releases baut der Workflow `release.yaml` aus einem Tag.
+```sh
+git clone https://github.com/EnderNationTeam/minecraft-resource-pack.git
+cd minecraft-resource-pack
+pnpm install
+pnpm test           # JSON gegen die Schemas in schemas/ prüfen
+pnpm format:check   # Prettier (pnpm format formatiert)
+```
 
-## 📜 Lizenz
+Releases baut der Workflow `release.yaml` aus einem Tag. Commit-Format und Branches: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Alle Rechte vorbehalten, siehe `LICENSE`.
+## 📚 Weitere Doku
+
+Weitere Doku in [`docs/`](docs/) – Ordnerstruktur in [`docs/STRUCTURE.md`](docs/STRUCTURE.md).
