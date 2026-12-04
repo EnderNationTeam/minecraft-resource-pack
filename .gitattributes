@@ -1,0 +1,7 @@
+# Keep sources and packaged text resources reproducible on Windows and Linux.
+* text=auto eol=lf
+*.jar binary
+*.zip binary
+*.png binary
+*.schem binary
+*.bat text eol=crlf
