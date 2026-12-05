@@ -9,12 +9,12 @@
             "url": "https://www.schemastore.org/minecraft-pack-mcmeta.json"
         },
         {
-            "fileMatch": ["**/assets/*/sounds.json"],
-            "url": "https://raw.githubusercontent.com/AxoCode/json-schema/master/minecraft/sounds.json"
+            "fileMatch": ["java/assets/*/sounds.json"],
+            "url": "./schemas/java-sounds.schema.json"
         },
         {
-            "fileMatch": ["**/assets/*/lang/*.json"],
-            "url": "https://www.schemastore.org/minecraft-lang.json"
+            "fileMatch": ["java/assets/*/lang/*.json"],
+            "url": "./schemas/java-lang.schema.json"
         },
         {
             "fileMatch": ["java/assets/*/items/**/*.json"],

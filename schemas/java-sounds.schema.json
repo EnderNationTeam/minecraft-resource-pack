@@ -1,5 +1,5 @@
 {
-    "$schema": "http://json-schema.org/draft-07/schema",
+    "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Minecraft Sounds",
     "description": "A File defining what sounds play when sound event is triggered",
     "type": "object",

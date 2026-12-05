@@ -12,7 +12,7 @@
         "validate:geyser": "ajv validate -s schemas/geysermc-mappings.schema.json -d \"geysermc/**/*.json\" --spec=draft7",
         "validate:items": "ajv validate -s schemas/java-item-definition.schema.json -d \"java/assets/*/items/**/*.json\" --spec=draft7",
         "validate:models": "ajv validate -s schemas/java-model.schema.json -d \"java/assets/*/models/**/*.json\" --spec=draft7",
-        "validate:lang": "ajv validate -s schemas/minecraft-lang.json -d \"java/assets/*/lang/*.json\" --spec=draft7"
+        "validate:lang": "ajv validate -s schemas/java-lang.schema.json -d \"java/assets/*/lang/*.json\" --spec=draft7"
     },
     "repository": {
         "type": "git",
