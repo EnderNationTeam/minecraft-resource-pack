@@ -8,11 +8,7 @@
         "generate:glyph:e2": "python3 scripts/generate_glyph_e2.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
-        "validate:json": "pnpm run validate:geyser && pnpm run validate:items && pnpm run validate:models && pnpm run validate:lang",
-        "validate:geyser": "ajv validate -s schemas/geysermc-mappings.schema.json -d \"geysermc/**/*.json\" --spec=draft7",
-        "validate:items": "ajv validate -s schemas/java-item-definition.schema.json -d \"java/assets/*/items/**/*.json\" --spec=draft7",
-        "validate:models": "ajv validate -s schemas/java-model.schema.json -d \"java/assets/*/models/**/*.json\" --spec=draft7",
-        "validate:lang": "ajv validate -s schemas/java-lang.schema.json -d \"java/assets/*/lang/*.json\" --spec=draft7"
+        "validate:json": "node scripts/validate-json.mjs"
     },
     "repository": {
         "type": "git",
@@ -25,8 +21,7 @@
     },
     "homepage": "https://github.com/EnderNationTeam/minecraft-resource-pack#readme",
     "devDependencies": {
-        "ajv-cli": "^5.0.0",
-        "ajv-formats": "^3.0.1",
+        "ajv": "^8.20.0",
         "prettier": "^3.10.2"
     },
     "engines": {
