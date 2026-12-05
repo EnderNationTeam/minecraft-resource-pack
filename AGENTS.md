@@ -5,8 +5,8 @@ Commits.
 
 - **Branches:** nur auf `ai-refactor` arbeiten und pushen. Kein Push auf `main`/`ai-dev` ohne Freigabe, kein
   Force-Push, kein Umschreiben der Historie.
-- **Keine Tags:** jeder Tag startet `release.yaml` und veröffentlicht ein Release, das Spieler und Server laden.
-  Tags nur nach ausdrücklicher Freigabe.
+- **Keine Tags:** jeder `v*`-Tag startet `release.yaml` und veröffentlicht ein Release, das Spieler und Server
+  laden. Tags (auch `archive/*`) nur nach ausdrücklicher Freigabe.
 - **Commits:** `<type>(<scope>): [AI] <subject>`, Details in [CONTRIBUTING.md](CONTRIBUTING.md); ohne GPG-Signatur.
 - **Werkzeuge:** pnpm (`pnpm install --frozen-lockfile`, Lockfile nicht nebenbei ändern). Vor dem Commit
   `pnpm test` (JSON gegen `schemas/`) und `pnpm format:check`.
