@@ -23,6 +23,18 @@ const CHECKS = [
         schema: "schemas/java-lang.schema.json",
         files: "java/assets/*/lang/*.json",
     },
+    {
+        schema: "schemas/java-sounds.schema.json",
+        files: "java/assets/*/sounds.json",
+    },
+    {
+        schema: "schemas/java-font.schema.json",
+        files: "java/assets/*/font/*.json",
+    },
+    {
+        schema: "schemas/java-pack-mcmeta.schema.json",
+        files: "java/pack.mcmeta",
+    },
 ];
 
 function readJson(file) {

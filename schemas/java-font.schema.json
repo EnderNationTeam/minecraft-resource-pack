@@ -1,0 +1,113 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Minecraft Font",
+    "description": "A font definition in assets/<namespace>/font/ (Java Edition 1.21.x)",
+    "type": "object",
+    "definitions": {
+        "resourceLocation": {
+            "type": "string",
+            "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+        },
+        "filter": {
+            "type": "object",
+            "description": "Enables the provider only for these font options",
+            "properties": {
+                "uniform": { "type": "boolean" },
+                "jp": { "type": "boolean" }
+            },
+            "additionalProperties": false
+        },
+        "bitmap": {
+            "type": "object",
+            "properties": {
+                "type": { "const": "bitmap" },
+                "file": { "$ref": "#/definitions/resourceLocation" },
+                "ascent": { "type": "integer" },
+                "height": { "type": "integer" },
+                "chars": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1
+                },
+                "filter": { "$ref": "#/definitions/filter" }
+            },
+            "required": ["type", "file", "ascent", "chars"],
+            "additionalProperties": false
+        },
+        "ttf": {
+            "type": "object",
+            "properties": {
+                "type": { "const": "ttf" },
+                "file": { "$ref": "#/definitions/resourceLocation" },
+                "shift": {
+                    "type": "array",
+                    "items": { "type": "number" },
+                    "minItems": 2,
+                    "maxItems": 2
+                },
+                "size": { "type": "number" },
+                "oversample": { "type": "number" },
+                "skip": {
+                    "oneOf": [
+                        { "type": "string" },
+                        { "type": "array", "items": { "type": "string" } }
+                    ]
+                },
+                "filter": { "$ref": "#/definitions/filter" }
+            },
+            "required": ["type", "file"],
+            "additionalProperties": false
+        },
+        "space": {
+            "type": "object",
+            "properties": {
+                "type": { "const": "space" },
+                "advances": {
+                    "type": "object",
+                    "additionalProperties": { "type": "number" }
+                },
+                "filter": { "$ref": "#/definitions/filter" }
+            },
+            "required": ["type", "advances"],
+            "additionalProperties": false
+        },
+        "reference": {
+            "type": "object",
+            "properties": {
+                "type": { "const": "reference" },
+                "id": { "$ref": "#/definitions/resourceLocation" },
+                "filter": { "$ref": "#/definitions/filter" }
+            },
+            "required": ["type", "id"],
+            "additionalProperties": false
+        },
+        "unihex": {
+            "type": "object",
+            "properties": {
+                "type": { "const": "unihex" },
+                "hex_file": { "$ref": "#/definitions/resourceLocation" },
+                "size_overrides": { "type": "array" },
+                "filter": { "$ref": "#/definitions/filter" }
+            },
+            "required": ["type", "hex_file"],
+            "additionalProperties": false
+        }
+    },
+    "properties": {
+        "$schema": { "type": "string" },
+        "providers": {
+            "type": "array",
+            "items": {
+                "oneOf": [
+                    { "$ref": "#/definitions/bitmap" },
+                    { "$ref": "#/definitions/ttf" },
+                    { "$ref": "#/definitions/space" },
+                    { "$ref": "#/definitions/reference" },
+                    { "$ref": "#/definitions/unihex" }
+                ]
+            }
+        }
+    },
+    "required": ["providers"],
+    "additionalProperties": false
+}

@@ -5,12 +5,16 @@
             "url": "https://aexer0e.github.io/bedrock-schema/"
         },
         {
-            "fileMatch": ["**/pack.mcmeta"],
-            "url": "https://www.schemastore.org/minecraft-pack-mcmeta.json"
+            "fileMatch": ["java/pack.mcmeta"],
+            "url": "./schemas/java-pack-mcmeta.schema.json"
         },
         {
             "fileMatch": ["java/assets/*/sounds.json"],
             "url": "./schemas/java-sounds.schema.json"
+        },
+        {
+            "fileMatch": ["java/assets/*/font/*.json"],
+            "url": "./schemas/java-font.schema.json"
         },
         {
             "fileMatch": ["java/assets/*/lang/*.json"],

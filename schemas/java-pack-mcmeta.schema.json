@@ -1,0 +1,81 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Minecraft pack.mcmeta",
+    "description": "The pack.mcmeta of a Java Edition resource pack (pack_format or min_format/max_format, 1.21.9+)",
+    "type": "object",
+    "definitions": {
+        "format": {
+            "description": "A pack format: major version or [major, minor]",
+            "oneOf": [
+                {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "minItems": 1,
+                    "maxItems": 2
+                }
+            ]
+        }
+    },
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "pack": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "object"
+                        },
+                        {
+                            "type": "array"
+                        }
+                    ]
+                },
+                "pack_format": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "min_format": {
+                    "$ref": "#/definitions/format"
+                },
+                "max_format": {
+                    "$ref": "#/definitions/format"
+                },
+                "supported_formats": {}
+            },
+            "required": ["description"],
+            "anyOf": [
+                {
+                    "required": ["pack_format"]
+                },
+                {
+                    "required": ["min_format", "max_format"]
+                }
+            ],
+            "additionalProperties": false
+        },
+        "overlays": {
+            "type": "object"
+        },
+        "filter": {
+            "type": "object"
+        },
+        "language": {
+            "type": "object"
+        }
+    },
+    "required": ["pack"],
+    "additionalProperties": false
+}
