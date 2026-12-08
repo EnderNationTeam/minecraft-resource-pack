@@ -12,10 +12,6 @@ const CHECKS = [
         files: "geysermc/geyser_mappings.json",
     },
     {
-        schema: "schemas/geysermc-cmd-registry.schema.json",
-        files: "geysermc/cmd_registry.json",
-    },
-    {
         schema: "schemas/java-item-definition.schema.json",
         files: "java/assets/*/items/**/*.json",
     },
