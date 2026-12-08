@@ -42,4 +42,5 @@ Releases baut der Workflow `release.yaml` aus einem Tag. Commit-Format und Branc
 
 ## 📚 Weitere Doku
 
-Weitere Doku in [`docs/`](docs/) – Ordnerstruktur in [`docs/STRUCTURE.md`](docs/STRUCTURE.md).
+Weitere Doku in [`docs/`](docs/) – Ordnerstruktur in [`docs/STRUCTURE.md`](docs/STRUCTURE.md), Umstieg von V1-Schlüsseln in
+[`docs/MIGRATION-V1.md`](docs/MIGRATION-V1.md).
