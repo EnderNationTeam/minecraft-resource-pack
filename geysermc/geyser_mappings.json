@@ -1,6 +1,686 @@
 {
     "format_version": 2,
     "items": {
+        "minecraft:diamond_pickaxe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_aa_12",
+                "bedrock_options": {
+                    "icon": "eg_aa_12",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/shotguns/aa_12",
+                "bedrock_identifier": "endernation:aa_12",
+                "bedrock_options": {
+                    "icon": "eg_aa_12",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:iron_hoe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_ak_47",
+                "bedrock_options": {
+                    "icon": "eg_ak_47",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/rifles/ak_47",
+                "bedrock_identifier": "endernation:ak_47",
+                "bedrock_options": {
+                    "icon": "eg_ak_47",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:wooden_axe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_cz_550",
+                "bedrock_options": {
+                    "icon": "eg_cz_550",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/snipers/cz_550",
+                "bedrock_identifier": "endernation:cz_550",
+                "bedrock_options": {
+                    "icon": "eg_cz_550",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:diamond_shovel": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_desert_eagle",
+                "bedrock_options": {
+                    "icon": "eg_desert_eagle",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/pistols/desert_eagle",
+                "bedrock_identifier": "endernation:desert_eagle",
+                "bedrock_options": {
+                    "icon": "eg_desert_eagle",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:golden_hoe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_fal",
+                "bedrock_options": {
+                    "icon": "eg_fal",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/rifles/fal",
+                "bedrock_identifier": "endernation:fal",
+                "bedrock_options": {
+                    "icon": "eg_fal",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:golden_shovel": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_five_seven",
+                "bedrock_options": {
+                    "icon": "eg_five_seven",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/pistols/five_seven",
+                "bedrock_identifier": "endernation:five_seven",
+                "bedrock_options": {
+                    "icon": "eg_five_seven",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:stone_shovel": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_g17",
+                "bedrock_options": {
+                    "icon": "eg_g17",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/pistols/g17",
+                "bedrock_identifier": "endernation:g17",
+                "bedrock_options": {
+                    "icon": "eg_g17",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:wooden_pickaxe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_m1014",
+                "bedrock_options": {
+                    "icon": "eg_m1014",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/shotguns/m1014",
+                "bedrock_identifier": "endernation:m1014",
+                "bedrock_options": {
+                    "icon": "eg_m1014",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:diamond_hoe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_m16",
+                "bedrock_options": {
+                    "icon": "eg_m16",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/rifles/m16",
+                "bedrock_identifier": "endernation:m16",
+                "bedrock_options": {
+                    "icon": "eg_m16",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:iron_shovel": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_m1911",
+                "bedrock_options": {
+                    "icon": "eg_m1911",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/pistols/m1911",
+                "bedrock_identifier": "endernation:m1911",
+                "bedrock_options": {
+                    "icon": "eg_m1911",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:iron_axe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_m39",
+                "bedrock_options": {
+                    "icon": "eg_m39",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/snipers/m39",
+                "bedrock_identifier": "endernation:m39",
+                "bedrock_options": {
+                    "icon": "eg_m39",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:wooden_shovel": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_m9",
+                "bedrock_options": {
+                    "icon": "eg_m9",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/pistols/m9",
+                "bedrock_identifier": "endernation:m9",
+                "bedrock_options": {
+                    "icon": "eg_m9",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:diamond_axe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_m98b",
+                "bedrock_options": {
+                    "icon": "eg_m98b",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/snipers/m98b",
+                "bedrock_identifier": "endernation:m98b",
+                "bedrock_options": {
+                    "icon": "eg_m98b",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:wooden_hoe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_mp7",
+                "bedrock_options": {
+                    "icon": "eg_mp7",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/rifles/mp7",
+                "bedrock_identifier": "endernation:mp7",
+                "bedrock_options": {
+                    "icon": "eg_mp7",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:golden_axe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_msr",
+                "bedrock_options": {
+                    "icon": "eg_msr",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/snipers/msr",
+                "bedrock_identifier": "endernation:msr",
+                "bedrock_options": {
+                    "icon": "eg_msr",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:stone_hoe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_p90",
+                "bedrock_options": {
+                    "icon": "eg_p90",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/rifles/p90",
+                "bedrock_identifier": "endernation:p90",
+                "bedrock_options": {
+                    "icon": "eg_p90",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:stone_pickaxe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_remington_870",
+                "bedrock_options": {
+                    "icon": "eg_remington_870",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/shotguns/remington_870",
+                "bedrock_identifier": "endernation:remington_870",
+                "bedrock_options": {
+                    "icon": "eg_remington_870",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:blaze_rod": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_rocket_launcher",
+                "bedrock_options": {
+                    "icon": "eg_rocket_launcher",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/special/rocket_launcher",
+                "bedrock_identifier": "endernation:rocket_launcher",
+                "bedrock_options": {
+                    "icon": "eg_rocket_launcher",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:iron_pickaxe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_spas_12",
+                "bedrock_options": {
+                    "icon": "eg_spas_12",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/shotguns/spas_12",
+                "bedrock_identifier": "endernation:spas_12",
+                "bedrock_options": {
+                    "icon": "eg_spas_12",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:golden_pickaxe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_striker",
+                "bedrock_options": {
+                    "icon": "eg_striker",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/shotguns/striker",
+                "bedrock_identifier": "endernation:striker",
+                "bedrock_options": {
+                    "icon": "eg_striker",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:stone_axe": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_sv98",
+                "bedrock_options": {
+                    "icon": "eg_sv98",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/snipers/sv98",
+                "bedrock_identifier": "endernation:sv98",
+                "bedrock_options": {
+                    "icon": "eg_sv98",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:paper": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_bandage",
+                "bedrock_options": {
+                    "icon": "eg_bandage",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/utilities/bandage",
+                "bedrock_identifier": "endernation:bandage",
+                "bedrock_options": {
+                    "icon": "eg_bandage",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "legacy",
+                "custom_model_data": 2.0,
+                "bedrock_identifier": "geyser_custom:eg_advanced_medikit",
+                "bedrock_options": {
+                    "icon": "eg_advanced_medikit",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/utilities/advanced_medikit",
+                "bedrock_identifier": "endernation:advanced_medikit",
+                "bedrock_options": {
+                    "icon": "eg_advanced_medikit",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "endernation:trash_bin",
+                "bedrock_identifier": "endernation:trash_bin",
+                "bedrock_options": {
+                    "icon": "eg_trash_bin",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:glowstone_dust": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_flashbang",
+                "bedrock_options": {
+                    "icon": "eg_flashbang",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/utilities/flashbang",
+                "bedrock_identifier": "endernation:flashbang",
+                "bedrock_options": {
+                    "icon": "eg_flashbang",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:snowball": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_bullet",
+                "bedrock_options": {
+                    "icon": "eg_bullet",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:slime_ball": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_grenade",
+                "bedrock_options": {
+                    "icon": "eg_grenade",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/utilities/grenade",
+                "bedrock_identifier": "endernation:grenade",
+                "bedrock_options": {
+                    "icon": "eg_grenade",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:gold_nugget": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_pistol_ammo",
+                "bedrock_options": {
+                    "icon": "eg_pistol_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/ammo/pistol_ammo",
+                "bedrock_identifier": "endernation:pistol_ammo",
+                "bedrock_options": {
+                    "icon": "eg_pistol_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:flint": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_rifle_ammo",
+                "bedrock_options": {
+                    "icon": "eg_rifle_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/ammo/rifle_ammo",
+                "bedrock_identifier": "endernation:rifle_ammo",
+                "bedrock_options": {
+                    "icon": "eg_rifle_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:wheat_seeds": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_shotgun_ammo",
+                "bedrock_options": {
+                    "icon": "eg_shotgun_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/ammo/shotgun_ammo",
+                "bedrock_identifier": "endernation:shotgun_ammo",
+                "bedrock_options": {
+                    "icon": "eg_shotgun_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:clay_ball": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_sniper_ammo",
+                "bedrock_options": {
+                    "icon": "eg_sniper_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/ammo/sniper_ammo",
+                "bedrock_identifier": "endernation:sniper_ammo",
+                "bedrock_options": {
+                    "icon": "eg_sniper_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
+        "minecraft:ghast_tear": [
+            {
+                "type": "legacy",
+                "custom_model_data": 1.0,
+                "bedrock_identifier": "geyser_custom:eg_rocket_launcher_ammo",
+                "bedrock_options": {
+                    "icon": "eg_rocket_launcher_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            },
+            {
+                "type": "definition",
+                "model": "enderguns:item/ammo/rocket_launcher_ammo",
+                "bedrock_identifier": "endernation:rocket_launcher_ammo",
+                "bedrock_options": {
+                    "icon": "eg_rocket_launcher_ammo",
+                    "allow_offhand": true,
+                    "display_handheld": false
+                }
+            }
+        ],
         "minecraft:crossbow": [
             {
                 "bedrock_identifier": "enderguns:item/ammo/pistol_ammo",

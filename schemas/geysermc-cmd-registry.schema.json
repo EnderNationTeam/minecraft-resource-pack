@@ -1,0 +1,14 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "EnderNation CustomModelData Registry",
+    "description": "Maps a Java base item (e.g. 'minecraft:iron_hoe') to its CustomModelData values; each value is the weapon or item name that the legacy Geyser mapping uses.",
+    "type": "object",
+    "minProperties": 1,
+    "propertyNames": { "pattern": "^minecraft:[a-z0-9_]+$" },
+    "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": { "pattern": "^[1-9][0-9]*$" },
+        "additionalProperties": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+    }
+}

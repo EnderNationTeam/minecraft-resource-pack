@@ -9,7 +9,11 @@ import Ajv from "ajv";
 const CHECKS = [
     {
         schema: "schemas/geysermc-mappings.schema.json",
-        files: "geysermc/**/*.json",
+        files: "geysermc/geyser_mappings.json",
+    },
+    {
+        schema: "schemas/geysermc-cmd-registry.schema.json",
+        files: "geysermc/cmd_registry.json",
     },
     {
         schema: "schemas/java-item-definition.schema.json",
