@@ -5,6 +5,9 @@ on:
         tags:
             - "v*"
 
+permissions:
+    contents: read
+
 jobs:
     build:
         runs-on: ubuntu-latest
@@ -13,7 +16,7 @@ jobs:
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Create Zip file
               run: |
@@ -26,7 +29,7 @@ jobs:
                   mv minecraft_bedrock.zip EnderNation-ResourcePack-Bedrock.mcpack
 
             - name: Archive Release Artifacts
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                   name: minecraft_packs
                   path: |
@@ -37,12 +40,14 @@ jobs:
     release:
         needs: build
         runs-on: ubuntu-latest
+        permissions:
+            contents: write
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Download Release Artifacts
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v8
               with:
                   name: minecraft_packs
                   path: packs
@@ -60,7 +65,7 @@ jobs:
                   echo "sha1=$sha1" >> $GITHUB_OUTPUT
 
             - name: Create Release
-              uses: softprops/action-gh-release@v2
+              uses: softprops/action-gh-release@v3
               with:
                   tag_name: ${{ github.ref_name }}
                   name: Release ${{ github.ref_name }}
