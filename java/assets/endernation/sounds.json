@@ -1,29 +1,74 @@
 {
     "notification.info": {
-        "sounds": ["endernation:notification/info"]
+        "sounds": [
+            {
+                "name": "endernation:notification/info",
+                "volume": 0.5
+            }
+        ]
     },
     "notification.report": {
-        "sounds": ["endernation:notification/report"]
+        "sounds": [
+            {
+                "name": "endernation:notification/report",
+                "volume": 0.5
+            }
+        ]
     },
     "notification.warn": {
-        "sounds": ["endernation:notification/warn"]
+        "sounds": [
+            {
+                "name": "endernation:notification/warn",
+                "volume": 0.5
+            }
+        ]
     },
     "notification.error": {
-        "sounds": ["endernation:notification/error"]
+        "sounds": [
+            {
+                "name": "endernation:notification/error",
+                "volume": 0.5
+            }
+        ]
     },
     "music.wait": {
-        "sounds": ["endernation:music/wait"]
+        "sounds": [
+            {
+                "name": "endernation:music/wait",
+                "volume": 0.5
+            }
+        ]
     },
     "music.never": {
-        "sounds": ["endernation:music/never"]
+        "sounds": [
+            {
+                "name": "endernation:music/never",
+                "volume": 0.5
+            }
+        ]
     },
     "board.scare": {
-        "sounds": ["endernation:board/scare"]
+        "sounds": [
+            {
+                "name": "endernation:board/scare",
+                "volume": 0.5
+            }
+        ]
     },
     "board.ssstik": {
-        "sounds": ["endernation:board/ssstik"]
+        "sounds": [
+            {
+                "name": "endernation:board/ssstik",
+                "volume": 0.5
+            }
+        ]
     },
     "board.demonic": {
-        "sounds": ["endernation:board/demonic"]
+        "sounds": [
+            {
+                "name": "endernation:board/demonic",
+                "volume": 0.5
+            }
+        ]
     }
 }

@@ -1,0 +1,26 @@
+{
+    "flashbanggg": {
+        "sounds": [
+            {
+                "name": "enderguns:utilities/flashbang",
+                "volume": 0.5
+            }
+        ]
+    },
+    "hitmarker": {
+        "sounds": [
+            {
+                "name": "enderguns:hitmarker",
+                "volume": 0.5
+            }
+        ]
+    },
+    "kill": {
+        "sounds": [
+            {
+                "name": "enderguns:kill",
+                "volume": 0.5
+            }
+        ]
+    }
+}
