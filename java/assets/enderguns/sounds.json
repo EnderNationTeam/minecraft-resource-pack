@@ -1,71 +1,186 @@
 {
     "utilities.flashbang": {
-        "sounds": ["enderguns:utilities/flashbang"]
+        "sounds": [
+            {
+                "name": "enderguns:utilities/flashbang",
+                "volume": 0.5
+            }
+        ]
     },
     "pistols.deserteagle": {
-        "sounds": ["enderguns:pistols/deserteagle"]
+        "sounds": [
+            {
+                "name": "enderguns:pistols/deserteagle",
+                "volume": 0.5
+            }
+        ]
     },
     "pistols.fiveseven": {
-        "sounds": ["enderguns:pistols/fiveseven"]
+        "sounds": [
+            {
+                "name": "enderguns:pistols/fiveseven",
+                "volume": 0.5
+            }
+        ]
     },
     "pistols.g17": {
-        "sounds": ["enderguns:pistols/g17"]
+        "sounds": [
+            {
+                "name": "enderguns:pistols/g17",
+                "volume": 0.5
+            }
+        ]
     },
     "pistols.m9": {
-        "sounds": ["enderguns:pistols/m9"]
+        "sounds": [
+            {
+                "name": "enderguns:pistols/m9",
+                "volume": 0.5
+            }
+        ]
     },
     "pistols.m1911": {
-        "sounds": ["enderguns:pistols/m1911"]
+        "sounds": [
+            {
+                "name": "enderguns:pistols/m1911",
+                "volume": 0.5
+            }
+        ]
     },
     "rifles.ak47": {
-        "sounds": ["enderguns:rifles/ak47"]
+        "sounds": [
+            {
+                "name": "enderguns:rifles/ak47",
+                "volume": 0.5
+            }
+        ]
     },
     "rifles.fal": {
-        "sounds": ["enderguns:rifles/fal"]
+        "sounds": [
+            {
+                "name": "enderguns:rifles/fal",
+                "volume": 0.5
+            }
+        ]
     },
     "rifles.m16": {
-        "sounds": ["enderguns:rifles/m16"]
+        "sounds": [
+            {
+                "name": "enderguns:rifles/m16",
+                "volume": 0.5
+            }
+        ]
     },
     "rifles.mp7": {
-        "sounds": ["enderguns:rifles/mp7"]
+        "sounds": [
+            {
+                "name": "enderguns:rifles/mp7",
+                "volume": 0.5
+            }
+        ]
     },
     "rifles.p90": {
-        "sounds": ["enderguns:rifles/p90"]
+        "sounds": [
+            {
+                "name": "enderguns:rifles/p90",
+                "volume": 0.5
+            }
+        ]
     },
     "shotguns.aa12": {
-        "sounds": ["enderguns:shotguns/aa12"]
+        "sounds": [
+            {
+                "name": "enderguns:shotguns/aa12",
+                "volume": 0.5
+            }
+        ]
     },
     "shotguns.m1014": {
-        "sounds": ["enderguns:shotguns/m1014"]
+        "sounds": [
+            {
+                "name": "enderguns:shotguns/m1014",
+                "volume": 0.5
+            }
+        ]
     },
     "shotguns.remington870": {
-        "sounds": ["enderguns:shotguns/remington870"]
+        "sounds": [
+            {
+                "name": "enderguns:shotguns/remington870",
+                "volume": 0.5
+            }
+        ]
     },
     "shotguns.spas12": {
-        "sounds": ["enderguns:shotguns/spas12"]
+        "sounds": [
+            {
+                "name": "enderguns:shotguns/spas12",
+                "volume": 0.5
+            }
+        ]
     },
     "shotguns.striker": {
-        "sounds": ["enderguns:shotguns/striker"]
+        "sounds": [
+            {
+                "name": "enderguns:shotguns/striker",
+                "volume": 0.5
+            }
+        ]
     },
     "snipers.cz550": {
-        "sounds": ["enderguns:snipers/cz550"]
+        "sounds": [
+            {
+                "name": "enderguns:snipers/cz550",
+                "volume": 0.5
+            }
+        ]
     },
     "snipers.m39": {
-        "sounds": ["enderguns:snipers/m39"]
+        "sounds": [
+            {
+                "name": "enderguns:snipers/m39",
+                "volume": 0.5
+            }
+        ]
     },
     "snipers.m98b": {
-        "sounds": ["enderguns:snipers/m98b"]
+        "sounds": [
+            {
+                "name": "enderguns:snipers/m98b",
+                "volume": 0.5
+            }
+        ]
     },
     "snipers.msr": {
-        "sounds": ["enderguns:snipers/msr"]
+        "sounds": [
+            {
+                "name": "enderguns:snipers/msr",
+                "volume": 0.5
+            }
+        ]
     },
     "snipers.sv98": {
-        "sounds": ["enderguns:snipers/sv98"]
+        "sounds": [
+            {
+                "name": "enderguns:snipers/sv98",
+                "volume": 0.5
+            }
+        ]
     },
     "hitmarker": {
-        "sounds": ["enderguns:hitmarker"]
+        "sounds": [
+            {
+                "name": "enderguns:hitmarker",
+                "volume": 0.5
+            }
+        ]
     },
     "kill": {
-        "sounds": ["enderguns:kill"]
+        "sounds": [
+            {
+                "name": "enderguns:kill",
+                "volume": 0.5
+            }
+        ]
     }
 }

@@ -2,6 +2,6 @@
     "pack": {
         "description": "§3Ender§bNation §a- §bResource Pack",
         "min_format": 34,
-        "max_format": 55
+        "max_format": [97, 1]
     }
 }

@@ -1,7 +1,7 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
     "name": "minecraft-resource-pack",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Offizielles EnderNation Resource Pack für Minecraft Java & Bedrock Edition",
     "scripts": {
         "test": "pnpm run validate:json",
@@ -14,7 +14,7 @@
         "type": "git",
         "url": "git+https://github.com/EnderNationTeam/minecraft-resource-pack.git"
     },
-    "author": "KeksGauner",
+    "author": "KeksGauner, EnderNationTeam",
     "license": "UNLICENSED",
     "bugs": {
         "url": "https://github.com/EnderNationTeam/minecraft-resource-pack/issues"
