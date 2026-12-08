@@ -3,12 +3,18 @@
 Generate bedrock/font/glyph_E2.png from the Java font definitions in
 java/assets/minecraft/font/default.json.
 
-The Bedrock glyph page is a 1200x1200 RGBA atlas divided into a 16x16 grid.
-Each 75x75 cell corresponds to Unicode character U+E2XX where
+The Bedrock glyph page is a 2560x2560 RGBA atlas (GRID * CELL) divided into a
+16x16 grid. Each 160x160 cell corresponds to Unicode character U+E2XX where
   col = XX & 0x0F  (lower nibble)
   row = XX >> 4    (upper nibble)
 
-Uses ImageMagick (magick) for all image operations.
+Each glyph is cropped from its Java bitmap, trimmed, scaled (nearest neighbour,
+at most MAX_UPSCALE times upscaled, never larger than a cell) and centered in
+its cell.
+
+Uses ImageMagick 7 (magick) for all image operations. Exits with status 1 and a
+message on stderr if magick is missing, a command fails or a source texture is
+missing.
 """
 
 import json
@@ -21,14 +27,22 @@ from typing import Optional
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_JSON = os.path.join(REPO_ROOT, "java/assets/minecraft/font/default.json")
-OUTPUT    = os.path.join(REPO_ROOT, "bedrock/font/glyph_E2.png")
+OUTPUT = os.path.join(REPO_ROOT, "bedrock/font/glyph_E2.png")
 JAVA_ASSETS = os.path.join(REPO_ROOT, "java/assets")
 
-CELL     = 160
-GRID     = 16
+GLYPH_BASE = 0xE200
+GLYPH_COUNT = 0x100
+CELL = 160
+GRID = 16
 IMG_SIZE = CELL * GRID
 MAX_UPSCALE = 2.0
 MIN_SCALABLE_DIMENSION = 2
+PNG_RGBA = ["-type", "TrueColorAlpha", "-define", "png:color-type=6"]
+
+
+class GlyphError(Exception):
+    """A fatal problem that is reported without a traceback."""
+
 
 def resolve_java_texture(file_ref: str) -> Optional[str]:
     """Resolve a 'namespace:path' font file reference to an absolute path."""
@@ -37,39 +51,42 @@ def resolve_java_texture(file_ref: str) -> Optional[str]:
     return path if os.path.exists(path) else None
 
 
-def magick(*args: str) -> None:
+def require_magick() -> None:
+    if shutil.which("magick") is None:
+        raise GlyphError(
+            "ImageMagick 7 ('magick') not found in PATH. "
+            "Install it, e.g. 'sudo pacman -S imagemagick' or 'apt install imagemagick'."
+        )
+
+
+def magick(*args: str) -> str:
+    """Run magick and return stdout; raise GlyphError with stderr on failure."""
     result = subprocess.run(["magick", *args], capture_output=True, text=True)
     if result.returncode != 0:
-        print(f"  [ERROR] magick {' '.join(args[:4])!r}...\n  {result.stderr.strip()}", file=sys.stderr)
-        raise RuntimeError("ImageMagick command failed")
+        raise GlyphError(f"magick {' '.join(args[:4])} ... failed: {result.stderr.strip()}")
+    return result.stdout
+
+
+def parse_dimensions(output: str) -> tuple[int, int]:
+    width, height = output.strip().split("x")
+    return int(width), int(height)
 
 
 def get_image_dimensions(path: str) -> tuple[int, int]:
-    result = subprocess.run(
-        ["magick", "identify", "-format", "%wx%h", path],
-        capture_output=True, text=True, check=True,
-    )
-    w, h = result.stdout.strip().split("x")
-    return int(w), int(h)
+    return parse_dimensions(magick("identify", "-format", "%wx%h", path))
 
 
 def get_trimmed_dimensions(src_path: str, crop: tuple[int, int, int, int]) -> tuple[int, int]:
     cell_w, cell_h, crop_x, crop_y = crop
-    result = subprocess.run(
-        [
-            "magick",
-            src_path,
-            "-crop", f"{cell_w}x{cell_h}+{crop_x}+{crop_y}",
-            "+repage",
-            "-trim",
-            "+repage",
-            "-format", "%wx%h",
-            "info:",
-        ],
-        capture_output=True, text=True, check=True,
-    )
-    width, height = result.stdout.strip().split("x")
-    return int(width), int(height)
+    return parse_dimensions(magick(
+        src_path,
+        "-crop", f"{cell_w}x{cell_h}+{crop_x}+{crop_y}",
+        "+repage",
+        "-trim",
+        "+repage",
+        "-format", "%wx%h",
+        "info:",
+    ))
 
 
 def get_target_dimensions(trimmed_w: int, trimmed_h: int) -> tuple[int, int]:
@@ -97,8 +114,8 @@ def collect_e2_glyphs(font_data: dict) -> dict[int, dict]:
         for row_idx, row_str in enumerate(chars):
             for col_idx, ch in enumerate(row_str):
                 code = ord(ch)
-                if 0xE200 <= code <= 0xE2FF:
-                    glyphs[code - 0xE200] = {
+                if GLYPH_BASE <= code < GLYPH_BASE + GLYPH_COUNT:
+                    glyphs[code - GLYPH_BASE] = {
                         "file_ref":   file_ref,
                         "img_row":    row_idx,
                         "img_col":    col_idx,
@@ -110,7 +127,7 @@ def collect_e2_glyphs(font_data: dict) -> dict[int, dict]:
 
 def create_blank_canvas(path: str) -> None:
     magick("-size", f"{IMG_SIZE}x{IMG_SIZE}", "xc:none",
-           "-type", "TrueColorAlpha", "-define", "png:color-type=6", path)
+           *PNG_RGBA, path)
 
 
 def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
@@ -135,12 +152,13 @@ def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
         "-gravity", "NorthWest",
         "-geometry", f"+{offset_x}+{offset_y}",
         "-composite",
-        "-type", "TrueColorAlpha", "-define", "png:color-type=6",
+        *PNG_RGBA,
         output,
     )
 
 
 def main() -> None:
+    require_magick()
     with open(FONT_JSON, encoding="utf-8") as f:
         font_data = json.load(f)
 
@@ -155,8 +173,7 @@ def main() -> None:
             info = glyphs[xx]
             src_path = resolve_java_texture(info["file_ref"])
             if src_path is None:
-                print(f"  [WARN] U+E2{xx:02X}: source not found: {info['file_ref']}")
-                continue
+                raise GlyphError(f"U+E2{xx:02X}: source texture not found: {info['file_ref']}")
 
             src_w, src_h = get_image_dimensions(src_path)
             cell_w = src_w // info["total_cols"]
@@ -164,7 +181,7 @@ def main() -> None:
             crop_x = info["img_col"] * cell_w
             crop_y = info["img_row"] * cell_h
 
-            dest_col, dest_row = xx & 0x0F, xx >> 4
+            dest_col, dest_row = xx % GRID, xx // GRID
             dest_x, dest_y = dest_col * CELL, dest_row * CELL
 
             next_canvas = os.path.join(tmpdir, f"step_{xx:02X}.png")
@@ -175,7 +192,7 @@ def main() -> None:
                 next_canvas,
             )
             canvas = next_canvas
-            print(f"  U+E2{xx:02X} → cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
+            print(f"  U+E2{xx:02X} -> cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
 
         shutil.copy2(canvas, OUTPUT)
 
@@ -183,4 +200,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except GlyphError as error:
+        print(f"[ERROR] {error}", file=sys.stderr)
+        sys.exit(1)
