@@ -98,16 +98,73 @@ Definitionen in `java/assets/minecraft/items/` für Java.
 
 ### Glyphen
 
-| alt      | neu      | Verwendung                                                        |
-| -------- | -------- | ----------------------------------------------------------------- |
-| `\uE033` | `\uE21A` | Cosmetics-Hotbar, Deutsch (`lobby:font/hotbar/de/inventar.png`)   |
-| `\uE034` | `\uE222` | Cosmetics-Hotbar, Englisch (`lobby:font/hotbar/en/inventory.png`) |
-| `\uE016` | `\uE20F` | Standard-Rang, 16. Zelle von `ranks.png`                          |
-| `\uE041` | `\uE233` | Flashbang-Overlay (`enderguns:font/flashbang.png`)                |
+Alle V1-Codepoints und ihr neuer Codepoint (gleiche Textur). In Properties, YAML, JSON und Java immer als
+`\uE2xx` schreiben, nicht als eingefügtes Zeichen. Rang-Präfixe in LuckPerms siehe „Live-Config-Schlüssel“.
 
-Die übrigen Glyphen der V1-Schrift haben ebenfalls neue Codepoints im Bereich `\uE200`–`\uE2FF` (z. B. `\uE026` →
-`\uE230`); die Plugins nutzten sie schon. Die Zeichen aus `font/glyph_E0.png` und `glyph_E9.png` (alte Codepoints)
-gibt es nicht mehr, `bedrock/font/glyph_E2.png` deckt den neuen Bereich ab.
+| alt      | neu      | Textur                                                  |
+| -------- | -------- | ------------------------------------------------------- |
+| `\uE002` | `\uE201` | `endernation:font/tags/ranks/ranks.png`, Zelle 2        |
+| `\uE003` | `\uE202` | `endernation:font/tags/ranks/ranks.png`, Zelle 3        |
+| `\uE004` | `\uE203` | `endernation:font/tags/ranks/ranks.png`, Zelle 4        |
+| `\uE005` | `\uE204` | `endernation:font/tags/ranks/ranks.png`, Zelle 5        |
+| `\uE006` | `\uE205` | `endernation:font/tags/ranks/ranks.png`, Zelle 6        |
+| `\uE007` | `\uE206` | `endernation:font/tags/ranks/ranks.png`, Zelle 7        |
+| `\uE008` | `\uE207` | `endernation:font/tags/ranks/ranks.png`, Zelle 8        |
+| `\uE009` | `\uE208` | `endernation:font/tags/ranks/ranks.png`, Zelle 9        |
+| `\uE010` | `\uE209` | `endernation:font/tags/ranks/ranks.png`, Zelle 10       |
+| `\uE011` | `\uE20A` | `endernation:font/tags/ranks/ranks.png`, Zelle 11       |
+| `\uE012` | `\uE20B` | `endernation:font/tags/ranks/ranks.png`, Zelle 12       |
+| `\uE013` | `\uE20C` | `endernation:font/tags/ranks/ranks.png`, Zelle 13       |
+| `\uE014` | `\uE20D` | `endernation:font/tags/ranks/ranks.png`, Zelle 14       |
+| `\uE015` | `\uE20E` | `endernation:font/tags/ranks/ranks.png`, Zelle 15       |
+| `\uE016` | `\uE20F` | `endernation:font/tags/ranks/ranks.png`, Zelle 16       |
+| `\uE017` | `\uE213` | `endernation:font/tags/logos/logo.png`                  |
+| `\uE018` | `\uE210` | `endernation:font/tags/ranks/ehackerlogo.png`           |
+| `\uE019` | `\uE211` | `endernation:font/tags/ranks/eherologo.png`             |
+| `\uE020` | `\uE212` | `endernation:font/tags/ranks/ekinglogo.png`             |
+| `\uE021` | `\uE236` | `enderguns:font/scoreboard/en/coins.png`                |
+| `\uE022` | `\uE237` | `enderguns:font/scoreboard/en/deaths.png`               |
+| `\uE023` | `\uE238` | `enderguns:font/scoreboard/en/kills.png`                |
+| `\uE024` | `\uE234` | `enderguns:font/scoreboard/de/eliminerungen.png`        |
+| `\uE025` | `\uE23A` | `enderguns:font/scoreboard/en/next-map.png`             |
+| `\uE026` | `\uE230` | `lobby:font/scoreboard/en/ping.png`                     |
+| `\uE027` | `\uE232` | `lobby:font/scoreboard/en/rank.png`                     |
+| `\uE028` | `\uE22F` | `lobby:font/scoreboard/de/spielzeit.png`                |
+| `\uE029` | `\uE231` | `lobby:font/scoreboard/en/playtime.png`                 |
+| `\uE030` | `\uE23B` | `endoflife:font/scoreboard/en/farmer.png`               |
+| `\uE031` | `\uE23C` | `endoflife:font/scoreboard/de/bauer.png`                |
+| `\uE032` | `\uE239` | `enderguns:font/scoreboard/en/kd.png`                   |
+| `\uE033` | `\uE21A` | `lobby:font/hotbar/de/inventar.png`                     |
+| `\uE034` | `\uE222` | `lobby:font/hotbar/en/inventory.png`                    |
+| `\uE035` | `\uE21C` | `lobby:font/hotbar/de/profil.png`                       |
+| `\uE036` | `\uE229` | `lobby:font/hotbar/en/profile.png`                      |
+| `\uE037` | `\uE224` | `lobby:font/hotbar/en/navigator.png`                    |
+| `\uE038` | `\uE219` | `lobby:font/gui/nav_games.png`                          |
+| `\uE039` | `\uE217` | `endernation:font/tags/space.png`                       |
+| `\uE040` | `\uE218` | `endernation:font/tags/space_split.png`                 |
+| `\uE041` | `\uE233` | `enderguns:font/flashbang.png`                          |
+| `\uE043` | `\uE225` | `lobby:font/hotbar/en/player-all.png`                   |
+| `\uE044` | `\uE223` | `lobby:font/hotbar/en/lobby-switcher.png`               |
+| `\uE045` | `\uE226` | `lobby:font/hotbar/en/player-none.png`                  |
+| `\uE046` | `\uE227` | `lobby:font/hotbar/en/player-vips-visible.png`          |
+| `\uE047` | `\uE228` | `lobby:font/hotbar/en/player-team-visible.png`          |
+| `\uE048` | `\uE220` | `lobby:font/hotbar/de/uc/trampolin.png`                 |
+| `\uE049` | `\uE22E` | `lobby:font/hotbar/en/uc/trampoline.png`                |
+| `\uE050` | `\uE22D` | `lobby:font/hotbar/en/uc/snowball.png`                  |
+| `\uE051` | `\uE21F` | `lobby:font/hotbar/de/uc/schneeball.png`                |
+| `\uE052` | `\uE22C` | `lobby:font/hotbar/en/uc/partypopper.png`               |
+| `\uE053` | `\uE21E` | `lobby:font/hotbar/de/uc/konfettikanone.png`            |
+| `\uE054` | `\uE22B` | `lobby:font/hotbar/en/uc/freezecannon.png`              |
+| `\uE055` | `\uE21D` | `lobby:font/hotbar/de/uc/frostkanone.png`               |
+| `\uE056` | `\uE22A` | `lobby:font/hotbar/en/uc/christmastree.png`             |
+| `\uE057` | `\uE221` | `lobby:font/hotbar/de/uc/weihnachtsbaum.png`            |
+| `\uE058` | `\uE214` | `endernation:font/tags/logos/endernation-community.png` |
+| `\uE059` | `\uE215` | `endernation:font/tags/logos/endoflife.png`             |
+| `\uE060` | `\uE216` | `endernation:font/tags/logos/enderguns.png`             |
+| `\uE999` | `\uE200` | `endernation:font/tags/ranks/ranks.png`, Zelle 1        |
+
+Die Zeichen aus `font/glyph_E0.png` und `glyph_E9.png` (alte Codepoints) gibt es nicht mehr,
+`bedrock/font/glyph_E2.png` deckt den neuen Bereich ab.
 
 ### Entfernte Bedrock-Legacy-Mappings
 
@@ -169,6 +226,7 @@ enthalten, sind kein Fehler.
 | LobbySystem Navigator        | `itemModel` je Eintrag                         | Schlüssel aus dem Paket (`java/assets/*/items/`)                                                                                                                                                 |
 | EndOfLife                    | `item-model` der Job-Rezepte                   | dito                                                                                                                                                                                             |
 | EnderGuns `shop-prices.json` | `item-model`                                   | leer oder Schlüssel aus dem Paket                                                                                                                                                                |
+| LuckPerms (Gruppen-Präfixe)  | `prefix.<gewicht>.<white>\uE0xx`               | Codepoint aus der Glyphen-Tabelle, z. B. `admin` `\uE003` → `\uE202`, `default` `\uE016` → `\uE20F`, `cb-owner` `\uE999` → `\uE200`                                                              |
 
 Gültig ist ein Schlüssel `<ns>:<pfad>` genau dann, wenn `java/assets/<ns>/items/<pfad>.json` existiert (Sounds:
 Schlüssel in `java/assets/<ns>/sounds.json`).
