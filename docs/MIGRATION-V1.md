@@ -59,8 +59,9 @@ Alle neuen Events haben `volume` 0.5 wie V1.
 ### `item_model`
 
 28 Schlüssel `enderguns:<x>` → `enderguns:item/<klasse>/<x>` (EnderGuns `shop/UsedMaterial`). Das Paket enthält zusätzlich
-`enderguns:item/special/bullet`, `enderguns:item/utilities/advanced_medikit` und `enderguns:item/utilities/bandage`
-(V1 hatte dafür keinen `UsedMaterial`-Eintrag).
+`enderguns:item/special/bullet`, `enderguns:item/utilities/advanced_medikit`, `enderguns:item/utilities/bandage`
+sowie `enderguns:item/special/flamethrower`, `enderguns:item/ammo/flamethrower_ammo` und `enderguns:item/utilities/molotov`
+(V1 hatte dafür keinen `UsedMaterial`-Eintrag; die letzten drei sind flache 16x16-Item-Modelle).
 
 | alt                              | neu                                        |
 | -------------------------------- | ------------------------------------------ |
