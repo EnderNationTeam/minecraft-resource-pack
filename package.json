@@ -4,11 +4,12 @@
     "version": "1.0.6",
     "description": "Offizielles EnderNation Resource Pack für Minecraft Java & Bedrock Edition",
     "scripts": {
-        "test": "pnpm run validate:json",
+        "test": "pnpm run validate:json && pnpm run check:pack",
         "generate:glyph:e2": "python3 scripts/generate_glyph_e2.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
-        "validate:json": "node scripts/validate-json.mjs"
+        "validate:json": "node scripts/validate-json.mjs",
+        "check:pack": "node scripts/check-pack.mjs"
     },
     "repository": {
         "type": "git",
