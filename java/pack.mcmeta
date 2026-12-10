@@ -1,6 +1,11 @@
 {
     "pack": {
-        "description": "§3Ender§bNation §a- §bResource Pack",
+        "description": [
+            { "text": "Ender", "color": "dark_aqua" },
+            { "text": "Nation ", "color": "aqua" },
+            { "text": "- ", "color": "green" },
+            { "text": "Resource Pack", "color": "aqua" }
+        ],
         "pack_format": 34,
         "supported_formats": { "min_inclusive": 34, "max_inclusive": 97 },
         "min_format": 34,
