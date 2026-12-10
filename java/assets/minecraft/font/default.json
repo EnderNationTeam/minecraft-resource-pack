@@ -389,13 +389,6 @@
             "ascent": 15,
             "height": 27,
             "chars": ["\uE240"]
-        },
-        {
-            "type": "bitmap",
-            "file": "endernation:font/loading/server-switch.png",
-            "ascent": 87,
-            "height": 180,
-            "chars": ["\uE241"]
         }
     ]
 }

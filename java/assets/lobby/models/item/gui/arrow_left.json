@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "lobby:item/gui/arrow_left",
+        "particle": "lobby:item/gui/arrow_left"
+    }
+}
