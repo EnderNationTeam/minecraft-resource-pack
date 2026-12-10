@@ -53,6 +53,15 @@
         "enderguns.item_utilities_grenade": {
             "textures": "textures/item/utilities/grenade"
         },
+        "enderguns.item_ammo_flamethrower_ammo": {
+            "textures": "textures/item/ammo/flamethrower_ammo"
+        },
+        "enderguns.item_special_flamethrower": {
+            "textures": "textures/item/special/flamethrower"
+        },
+        "enderguns.item_utilities_molotov": {
+            "textures": "textures/item/utilities/molotov"
+        },
         "enderguns.item_ammo_sniper_ammo": {
             "textures": "textures/item/ammo/sniper_ammo"
         },

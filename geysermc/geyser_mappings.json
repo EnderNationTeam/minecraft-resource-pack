@@ -156,6 +156,21 @@
                 "bedrock_identifier": "enderguns:item/utilities/grenade",
                 "model": "enderguns:item/utilities/grenade",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "enderguns:item/ammo/flamethrower_ammo",
+                "model": "enderguns:item/ammo/flamethrower_ammo",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "enderguns:item/special/flamethrower",
+                "model": "enderguns:item/special/flamethrower",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "enderguns:item/utilities/molotov",
+                "model": "enderguns:item/utilities/molotov",
+                "type": "definition"
             }
         ]
     }
