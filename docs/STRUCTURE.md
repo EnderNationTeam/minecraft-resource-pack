@@ -42,3 +42,7 @@ und `fallback`): Mit der Client-Mod Respackopts wählen sie je GUI-Kategorie (`g
 `otherguicategory.inventorytype.*`) eine andere Textur (dunkle GUIs). Ohne die Mod wirken sie nicht. Eine
 Respackopts-Konfiguration (`respackopts.json5`) liegt nicht im Pack; ob die Bedingungen so greifen, ist ungeprüft
 (Phase 7).
+
+## Migration von V1
+
+Umbau von Plugins und Live-Configs auf die neuen Schlüssel: [`MIGRATION-V1.md`](MIGRATION-V1.md).

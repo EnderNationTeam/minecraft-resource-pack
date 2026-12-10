@@ -1,0 +1,57 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Bedrock Resource Pack Manifest",
+    "description": "bedrock/manifest.json of a resource pack (format_version 2)",
+    "type": "object",
+    "definitions": {
+        "uuid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "version": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 },
+            "minItems": 3,
+            "maxItems": 3
+        }
+    },
+    "properties": {
+        "format_version": { "const": 2 },
+        "header": {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "description": { "type": "string" },
+                "uuid": { "$ref": "#/definitions/uuid" },
+                "version": { "$ref": "#/definitions/version" },
+                "min_engine_version": { "$ref": "#/definitions/version" }
+            },
+            "required": [
+                "name",
+                "description",
+                "uuid",
+                "version",
+                "min_engine_version"
+            ],
+            "additionalProperties": false
+        },
+        "modules": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string" },
+                    "description": { "type": "string" },
+                    "type": { "const": "resources" },
+                    "uuid": { "$ref": "#/definitions/uuid" },
+                    "version": { "$ref": "#/definitions/version" }
+                },
+                "required": ["type", "uuid", "version"],
+                "additionalProperties": false
+            }
+        }
+    },
+    "required": ["format_version", "header", "modules"],
+    "additionalProperties": false
+}

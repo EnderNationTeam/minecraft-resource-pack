@@ -12,10 +12,6 @@ const CHECKS = [
         files: "geysermc/geyser_mappings.json",
     },
     {
-        schema: "schemas/geysermc-cmd-registry.schema.json",
-        files: "geysermc/cmd_registry.json",
-    },
-    {
         schema: "schemas/java-item-definition.schema.json",
         files: "java/assets/*/items/**/*.json",
     },
@@ -34,6 +30,10 @@ const CHECKS = [
     {
         schema: "schemas/java-font.schema.json",
         files: "java/assets/*/font/*.json",
+    },
+    {
+        schema: "schemas/bedrock-manifest.schema.json",
+        files: "bedrock/manifest.json",
     },
     {
         schema: "schemas/java-pack-mcmeta.schema.json",
