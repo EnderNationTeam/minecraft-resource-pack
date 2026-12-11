@@ -56,13 +56,13 @@ jobs:
               id: sha_java
               run: |
                   sha1=$(sha1sum "packs/EnderNation-ResourcePack-Java.zip" | awk '{ print $1 }')
-                  echo "sha1=$sha1" >> $GITHUB_OUTPUT
+                  echo "sha1=$sha1" >> "$GITHUB_OUTPUT"
 
             - name: Compute SHA1 of Bedrock Mcpack
               id: sha_bedrock
               run: |
                   sha1=$(sha1sum "packs/EnderNation-ResourcePack-Bedrock.mcpack" | awk '{ print $1 }')
-                  echo "sha1=$sha1" >> $GITHUB_OUTPUT
+                  echo "sha1=$sha1" >> "$GITHUB_OUTPUT"
 
             - name: Create Release
               uses: softprops/action-gh-release@v3

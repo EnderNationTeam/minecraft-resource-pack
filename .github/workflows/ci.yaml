@@ -6,6 +6,23 @@ on:
     workflow_dispatch:
 
 jobs:
+    actionlint:
+        name: Lint workflows
+        runs-on: ubuntu-latest
+        # Runs after the build and never blocks: findings show in the log, the run stays green.
+        needs: build
+        continue-on-error: true
+
+        steps:
+            - name: Checkout sources
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            # Checks every workflow file: syntax, expressions and shellcheck for run steps.
+            - name: Run actionlint
+              run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
+
     build:
         runs-on: ubuntu-latest
         permissions:
