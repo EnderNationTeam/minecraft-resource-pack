@@ -5,10 +5,12 @@ Repo“ in [conventions.md](https://github.com/EnderNationTeam/endernation-netzw
 Wieder genutzt → an den richtigen Ort zurück und Zeile streichen. Löschen nur auf Ansage eines Menschen. Build, Formatierung und
 Lint ignorieren diesen Ordner.
 
+Abgelegt wird immer mit Datum in `archive/<JJJJ-MM-TT>/` (Datum = Tag des Ablegens):
+
 | Ordner | Inhalt |
 |---|---|
-| `notes/` | abgelegte Markdown-Dateien: Konzepte, Status, Pläne, Nachweise |
-| `tools/` | abgelegte Skripte, Generatoren, Prüfprogramme |
+| `<JJJJ-MM-TT>/notes/` | abgelegte Markdown-Dateien: Konzepte, Status, Pläne, Nachweise |
+| `<JJJJ-MM-TT>/tools/` | abgelegte Skripte, Generatoren, Prüfprogramme |
 
 ## Index
 
