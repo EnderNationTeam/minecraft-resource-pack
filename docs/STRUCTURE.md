@@ -29,6 +29,13 @@ Ein Release (Tag, Workflow `release.yaml`) packt `java/` als `EnderNation-Resour
 
 Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-Dateien, `.png.mcmeta` und `.rpo`.
 
+## Items und Modelle
+
+Eigene Items liegen je Namespace (`enderguns`, `lobby`, `endoflife`, `endernation`) als Definition in `items/item/…` und
+Modell in `models/item/…` mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`).
+Vanilla-Items, die ein Plugin noch per CustomModelData ändert, haben eine `range_dispatch`-Definition unter
+`minecraft/items/` (Beispiel `sunflower.json`: Münze des UselessPlugin → `lobby:item/coin`).
+
 ## Skripte
 
 | Skript                         | Aufruf                                   | Zweck                                                                                                                                                         |

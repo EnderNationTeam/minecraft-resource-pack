@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "lobby:item/coin",
+        "particle": "lobby:item/coin"
+    }
+}

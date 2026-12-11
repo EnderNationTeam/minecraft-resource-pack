@@ -99,6 +99,11 @@ Raketen-Munition ist TNT (`actualAmmo`), `utilities/medikit` (goldener Apfel) un
 Unverändert: `endernation:trash_bin`. Vanilla-Items mit CustomModelData (z. B. Snowball, Wooden Axe) behalten ihre
 Definitionen in `java/assets/minecraft/items/` für Java.
 
+Neu (V1 hatte kein Modell dafür): die Münze des UselessPlugin (Checkpoint-Spiel Coins) als `lobby:item/coin` (flaches
+16x16-Modell, Textur `lobby/textures/item/coin.png`). Das Plugin setzt bisher `minecraft:sunflower` mit CustomModelData 1.0;
+dafür liegt `minecraft/items/sunflower.json` (Schwelle 1 → `lobby:item/coin`) im Paket. Ziel ist `item_model`
+`lobby:item/coin`; danach kann `sunflower.json` entfallen.
+
 ### Glyphen
 
 Alle V1-Codepoints und ihr neuer Codepoint (gleiche Textur). In Properties, YAML, JSON und Java immer als
