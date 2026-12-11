@@ -25,15 +25,17 @@ Ein Release (Tag, Workflow `release.yaml`) packt `java/` als `EnderNation-Resour
 | `schemas/java-sounds.schema.json`          | `java/assets/*/sounds.json`      |
 | `schemas/java-font.schema.json`            | `java/assets/*/font/*.json`      |
 | `schemas/java-pack-mcmeta.schema.json`     | `java/pack.mcmeta`               |
+| `schemas/bedrock-manifest.schema.json`     | `bedrock/manifest.json`          |
 
-Nicht geprüft: `bedrock/` (Editor-Schema aus dem Netz), `.png.mcmeta` und `.rpo`.
+Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-Dateien, `.png.mcmeta` und `.rpo`.
 
 ## Skripte
 
-| Skript                         | Aufruf                   | Zweck                                                                                                                                                         |
-| ------------------------------ | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/validate-json.mjs`    | `pnpm test`              | JSON-Prüfung (siehe oben), Exit 1 mit Datei und Fehlerstelle                                                                                                  |
-| `scripts/generate_glyph_e2.py` | `pnpm generate:glyph:e2` | `bedrock/font/glyph_E2.png` (Zeichen U+E2xx) aus den Bitmap-Zeichen in `java/assets/minecraft/font/default.json`; braucht Python 3 und ImageMagick (`magick`) |
+| Skript                         | Aufruf                                   | Zweck                                                                                                                                                         |
+| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/validate-json.mjs`    | `pnpm test`                              | JSON-Prüfung (siehe oben), Exit 1 mit Datei und Fehlerstelle                                                                                                  |
+| `scripts/check-pack.mjs`       | `pnpm check:pack` (Teil von `pnpm test`) | Versionsgleichheit `package.json`/`bedrock/manifest.json`, Verweise auf Texturen/Modelle/Sounds, Glyph-Escapes                                                |
+| `scripts/generate_glyph_e2.py` | `pnpm generate:glyph:e2`                 | `bedrock/font/glyph_E2.png` (Zeichen U+E2xx) aus den Bitmap-Zeichen in `java/assets/minecraft/font/default.json`; braucht Python 3 und ImageMagick (`magick`) |
 
 ## `.rpo`-Dateien
 

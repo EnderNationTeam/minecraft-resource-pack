@@ -34,7 +34,7 @@ Node.js ab 22.11 und pnpm ab 10.15; für `pnpm generate:glyph:e2` zusätzlich py
 git clone https://github.com/EnderNationTeam/minecraft-resource-pack.git
 cd minecraft-resource-pack
 pnpm install
-pnpm test           # JSON gegen die Schemas in schemas/ prüfen
+pnpm test           # JSON gegen die Schemas in schemas/ und Pack-Verweise prüfen
 pnpm format:check   # Prettier (pnpm format formatiert)
 ```
 
