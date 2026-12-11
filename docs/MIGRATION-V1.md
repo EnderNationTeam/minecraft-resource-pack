@@ -100,9 +100,8 @@ Unverändert: `endernation:trash_bin`. Vanilla-Items mit CustomModelData (z. B. 
 Definitionen in `java/assets/minecraft/items/` für Java.
 
 Neu (V1 hatte kein Modell dafür): die Münze des UselessPlugin (Checkpoint-Spiel Coins) als `lobby:item/coin` (flaches
-16x16-Modell, Textur `lobby/textures/item/coin.png`). Das Plugin setzt bisher `minecraft:sunflower` mit CustomModelData 1.0;
-dafür liegt `minecraft/items/sunflower.json` (Schwelle 1 → `lobby:item/coin`) im Paket. Ziel ist `item_model`
-`lobby:item/coin`; danach kann `sunflower.json` entfallen.
+16x16-Modell, Textur `lobby/textures/item/coin.png`). Das Plugin setzt es per `item_model` `lobby:item/coin` (Grundmaterial Sonnenblume); eine Definition unter
+`minecraft/items/` gibt es nicht mehr.
 
 ### Glyphen
 

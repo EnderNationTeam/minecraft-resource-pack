@@ -33,8 +33,7 @@ Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-D
 
 Eigene Items liegen je Namespace (`enderguns`, `lobby`, `endoflife`, `endernation`) als Definition in `items/item/…` und
 Modell in `models/item/…` mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`).
-Vanilla-Items, die ein Plugin noch per CustomModelData ändert, haben eine `range_dispatch`-Definition unter
-`minecraft/items/` (Beispiel `sunflower.json`: Münze des UselessPlugin → `lobby:item/coin`).
+Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`minecraft/items/`) sind dafür nicht nötig.
 
 ## Skripte
 
