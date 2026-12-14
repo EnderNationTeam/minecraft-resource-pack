@@ -1,0 +1,39 @@
+# Architektur
+
+Beschreibt den aktuellen Stand des Packs. Ordner, Schemas, Skripte und Release-Ablauf im Detail:
+[STRUCTURE.md](STRUCTURE.md).
+
+## Überblick
+
+```text
+java/ ──────► EnderNation-ResourcePack-Java.zip ───────► Java-Clients
+bedrock/ ───► EnderNation-ResourcePack-Bedrock.mcpack ─► Bedrock-Clients (über GeyserMC)
+geysermc/ ──► geyser_mappings.json ───────────────────► GeyserMC (Java-Item → Bedrock-Item)
+                  ▲
+       Tag v<version> → release.yaml (Tag-Prüfung, pnpm test, Zips, checksums.txt) → GitHub-Release
+```
+
+Das Pack enthält nur Daten (JSON, PNG, Sounds), keinen Code. Die Release-Assets unter `releases/latest/download/`
+sind die feste Adresse für Spieler und für die Website (Download-Seite, `frontend/src/config/site.ts`).
+
+## Zusammenspiel mit den Plugins
+
+- **Items:** Plugins setzen auf einem Item die Komponente `item_model` (`<namespace>:item/<pfad>`). Das Pack liefert
+  dazu Definition, Modell und Textur unter demselben Pfad; Vanilla-Items werden nicht überschrieben.
+- **Namespaces:** einer je Spielmodus bzw. Bereich (`enderguns`, `lobby`, `endoflife`, `endernation` für Netzwerkweites
+  wie den Mülleimer). Ein Schlüssel ändert sich nur zusammen mit den Plugins, die ihn setzen
+  ([MIGRATION-V1.md](MIGRATION-V1.md)).
+- **Schrift:** eigene Zeichen stehen in `java/assets/minecraft/font/default.json`; die
+  Bedrock-Fassung (`bedrock/font/glyph_E2.png`) wird daraus erzeugt (`pnpm generate:glyph:e2`).
+- **Bedrock:** `geysermc/geyser_mappings.json` ordnet je Vanilla-Item jedem Modell (`model`, gleicher Schlüssel wie
+  `item_model`) ein Bedrock-Item (`bedrock_identifier`) aus `bedrock/` zu.
+
+## Prüfungen
+
+`pnpm test` läuft im CI bei jedem Push und vor jedem Release:
+
+- `scripts/validate-json.mjs`: jede JSON-Datei gegen ihr lokales Schema unter `schemas/`.
+- `scripts/check-pack.mjs`: Version in `package.json` = `bedrock/manifest.json`, jeder Verweis auf Textur, Modell
+  oder Sound zeigt auf eine vorhandene Datei, Schrift-Escapes sind gültig.
+
+Das Release prüft zusätzlich, dass der Tag zur Version passt (`scripts/check-release-tag.mjs`).

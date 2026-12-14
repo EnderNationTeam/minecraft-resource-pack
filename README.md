@@ -43,5 +43,5 @@ Releases baut der Workflow `release.yaml` aus einem Tag `v<version>` (Ablauf und
 
 ## 📚 Weitere Doku
 
-Weitere Doku in [`docs/`](docs/) – Ordnerstruktur in [`docs/STRUCTURE.md`](docs/STRUCTURE.md), Umstieg von V1-Schlüsseln in
+Weitere Doku in [`docs/`](docs/) – Aufbau in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), Ordnerstruktur in [`docs/STRUCTURE.md`](docs/STRUCTURE.md), Umstieg von V1-Schlüsseln in
 [`docs/MIGRATION-V1.md`](docs/MIGRATION-V1.md).
