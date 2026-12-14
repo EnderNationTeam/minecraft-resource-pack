@@ -9,7 +9,8 @@
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
         "validate:json": "node scripts/validate-json.mjs",
-        "check:pack": "node scripts/check-pack.mjs"
+        "check:pack": "node scripts/check-pack.mjs",
+        "check:release-tag": "node scripts/check-release-tag.mjs"
     },
     "repository": {
         "type": "git",

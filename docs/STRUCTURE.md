@@ -8,8 +8,20 @@
 | `schemas/`  | JSON-Schemas für `pnpm test` und die Editor-Prüfung (`.vscode/`)         |
 | `scripts/`  | Hilfsskripte, z. B. Bedrock-Schriftzeichen aus der Java-Schrift erzeugen |
 
-Ein Release (Tag, Workflow `release.yaml`) packt `java/` als `EnderNation-ResourcePack-Java.zip` und `bedrock/` als
-`EnderNation-ResourcePack-Bedrock.mcpack`; dazu kommt `geyser_mappings.json` aus `geysermc/`.
+## Release
+
+Ein Tag `v<major>.<minor>.<patch>` startet den Workflow `release.yaml`:
+
+1. `pnpm check:release-tag` prüft: Tag ohne `v` = Version in `package.json` = `header.version` in
+   `bedrock/manifest.json`. Weicht etwas ab, gibt es kein Release.
+2. `pnpm test` läuft wie im CI; ein Fehler stoppt das Release.
+3. `java/` wird zu `EnderNation-ResourcePack-Java.zip`, `bedrock/` zu `EnderNation-ResourcePack-Bedrock.mcpack`.
+   Versteckte Dateien (`.DS_Store` usw.) fehlen auf jeder Ebene.
+4. Release-Assets: beide Packs, `geyser_mappings.json` aus `geysermc/` und `checksums.txt` (SHA-1 und SHA-256 aller
+   drei Dateien im Format `sha1sum --tag`). Der Release-Text nennt SHA-1 (für `resource-pack-sha1`) und SHA-256 der
+   Packs.
+
+Vor dem Tag also Version in `package.json` und `bedrock/manifest.json` (Header und Module) gleich anheben.
 
 ## Schemas
 
