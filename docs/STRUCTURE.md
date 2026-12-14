@@ -31,8 +31,10 @@ Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-D
 
 ## Items und Modelle
 
-Eigene Items liegen je Namespace (`enderguns`, `lobby`, `endoflife`, `endernation`) als Definition in `items/item/…` und
-Modell in `models/item/…` mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`).
+Eigene Items liegen je Namespace (`enderguns`, `lobby`) als Definition in `items/item/…` und Modell in `models/item/…`
+mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`). Ausnahme: der Mülleimer
+in `endernation` liegt als Definition direkt in `items/trash_bin.json` (Modell `models/item/trash_bin.json`) und heißt
+daher `endernation:trash_bin` (so setzt ihn EnderGuns). `endoflife` hat keine eigenen Items, nur Texturen.
 Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`minecraft/items/`) sind dafür nicht nötig.
 
 ## Skripte
