@@ -26,7 +26,8 @@ sind die feste Adresse für Spieler und für die Website (Download-Seite, `front
 - **Schrift:** eigene Zeichen stehen in `java/assets/minecraft/font/default.json`; die
   Bedrock-Fassung (`bedrock/font/glyph_E2.png`) wird daraus erzeugt (`pnpm generate:glyph:e2`).
 - **Bedrock:** `geysermc/geyser_mappings.json` ordnet je Vanilla-Item jedem Modell (`model`, gleicher Schlüssel wie
-  `item_model`) ein Bedrock-Item (`bedrock_identifier`) aus `bedrock/` zu.
+  `item_model`) ein Bedrock-Item (`bedrock_identifier`) aus `bedrock/` zu. Das Vanilla-Item muss das Grundmaterial sein,
+  das das Plugin setzt (Liste: `scripts/java-base-items.mjs`, siehe [STRUCTURE.md](STRUCTURE.md#geyser-mappings)).
 
 ## Prüfungen
 
@@ -35,5 +36,7 @@ sind die feste Adresse für Spieler und für die Website (Download-Seite, `front
 - `scripts/validate-json.mjs`: jede JSON-Datei gegen ihr lokales Schema unter `schemas/`.
 - `scripts/check-pack.mjs`: Version in `package.json` = `bedrock/manifest.json`, jeder Verweis auf Textur, Modell
   oder Sound zeigt auf eine vorhandene Datei, Schrift-Escapes sind gültig.
+- `scripts/check-geyser-mappings.mjs`: jede Geyser-Definition steht unter dem Java-Grundmaterial aus
+  `scripts/java-base-items.mjs`, Kennungen eindeutig, Icons vorhanden.
 
 Das Release prüft zusätzlich, dass der Tag zur Version passt (`scripts/check-release-tag.mjs`).

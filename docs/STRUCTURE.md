@@ -58,13 +58,27 @@ Gemeinsame Menü-Icons liegen im Namespace `endernation` unter `gui/`: `endernat
 Textur `bedrock/textures/endernation/icons/gui_<name>.png` mit Eintrag `endernation.gui_<name>` in `item_texture.json`.
 Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`minecraft/items/`) sind dafür nicht nötig.
 
+## Geyser-Mappings
+
+`geysermc/geyser_mappings.json` (Format 2) nutzt eine Definition nur, wenn **Java-Grundmaterial und `item_model`** passen:
+Jede Definition steht daher unter dem Java-Item, das das Plugin setzt (Schlüssel unter `items`). Quelle der Wahrheit ist
+`scripts/java-base-items.mjs` (`JAVA_BASE_ITEMS`: Modell → Java-Items, mit Herkunft im Plugin, z. B. EnderGuns
+`UsedMaterial`, SwornGuns-Waffen, Framework `MenuIcon`). Trägt ein Modell mehrere Grundmaterialien (z. B.
+Raketen-Munition: `ghast_tear` im Shop, `tnt` gekauft; Rauchgranate `ghast_tear` mit Granaten-Modell), bekommt jedes eine
+eigene Definition; die erste heißt wie das Modell, weitere `<modell>_<java-item>` mit `bedrock_options.icon` des Modells
+(Bedrock-Kennungen müssen eindeutig sein). Das Icon ist sonst die Kennung mit `:` → `.` und `/` → `_` (Eintrag in
+`bedrock/textures/item_texture.json`). Pack-Modelle ohne Mapping stehen mit Grund in `WITHOUT_GEYSER_MAPPING`
+(z. B. `bandage`, `bullet`: setzt kein Plugin). Ändert ein Plugin ein Grundmaterial, Liste und Mapping im selben Zug
+anpassen; `pnpm check:geyser` prüft beides gegeneinander.
+
 ## Skripte
 
-| Skript                         | Aufruf                                   | Zweck                                                                                                                                                         |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/validate-json.mjs`    | `pnpm test`                              | JSON-Prüfung (siehe oben), Exit 1 mit Datei und Fehlerstelle                                                                                                  |
-| `scripts/check-pack.mjs`       | `pnpm check:pack` (Teil von `pnpm test`) | Versionsgleichheit `package.json`/`bedrock/manifest.json`, Verweise auf Texturen/Modelle/Sounds, Glyph-Escapes                                                |
-| `scripts/generate_glyph_e2.py` | `pnpm generate:glyph:e2`                 | `bedrock/font/glyph_E2.png` (Zeichen U+E2xx) aus den Bitmap-Zeichen in `java/assets/minecraft/font/default.json`; braucht Python 3 und ImageMagick (`magick`) |
+| Skript                              | Aufruf                                     | Zweck                                                                                                                                                                            |
+| ----------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/validate-json.mjs`         | `pnpm test`                                | JSON-Prüfung (siehe oben), Exit 1 mit Datei und Fehlerstelle                                                                                                                     |
+| `scripts/check-pack.mjs`            | `pnpm check:pack` (Teil von `pnpm test`)   | Versionsgleichheit `package.json`/`bedrock/manifest.json`, Verweise auf Texturen/Modelle/Sounds, Glyph-Escapes                                                                   |
+| `scripts/check-geyser-mappings.mjs` | `pnpm check:geyser` (Teil von `pnpm test`) | Geyser-Mappings gegen `scripts/java-base-items.mjs`: richtiges Grundmaterial, jedes Paar vorhanden, eindeutige Kennungen, Icon in `item_texture.json`, jedes Pack-Modell erfasst |
+| `scripts/generate_glyph_e2.py`      | `pnpm generate:glyph:e2`                   | `bedrock/font/glyph_E2.png` (Zeichen U+E2xx) aus den Bitmap-Zeichen in `java/assets/minecraft/font/default.json`; braucht Python 3 und ImageMagick (`magick`)                    |
 
 ## `.rpo`-Dateien
 

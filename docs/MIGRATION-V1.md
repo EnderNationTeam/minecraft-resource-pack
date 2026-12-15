@@ -176,7 +176,7 @@ Die Zeichen aus `font/glyph_E0.png` und `glyph_E9.png` (alte Codepoints) gibt es
 ### Entfernte Bedrock-Legacy-Mappings
 
 - `geysermc/geyser_mappings.json`: die V1-Basis-Mappings (30 Vanilla-Items mit `legacy` CustomModelData und
-  `geyser_custom:eg_*`) sind gelöscht (`e588cda`). Übrig sind nur die Definitionen unter `minecraft:crossbow`, die per
+  `geyser_custom:eg_*`) sind gelöscht (`e588cda`). Übrig sind nur Definitionen je Java-Grundmaterial (siehe [STRUCTURE.md](STRUCTURE.md#geyser-mappings)), die per
   `item_model` auf das Modell zeigen. Items, die nur über CustomModelData unterscheidbar sind, erscheinen auf Bedrock als
   Vanilla-Item.
 - `bedrock/sounds/sound_definitions.json`: die 64 Einträge `minecraft:<name>` und `<name>` sind gelöscht, es bleiben die

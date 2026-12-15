@@ -9,7 +9,7 @@ Commits.
   veröffentlicht ein Release, das Spieler und Server laden. Tags (auch `archive/*`) nur nach ausdrücklicher Freigabe.
 - **Commits:** `<type>(<scope>): [AI] <subject>`, Details in [CONTRIBUTING.md](CONTRIBUTING.md); ohne GPG-Signatur.
 - **Werkzeuge:** pnpm (`pnpm install --frozen-lockfile`, Lockfile nicht nebenbei ändern). Vor dem Commit
-  `pnpm test` (JSON gegen `schemas/`) und `pnpm format:check`.
+  `pnpm test` (JSON gegen `schemas/`, Pack-Verweise, Geyser-Grundmaterialien) und `pnpm format:check`.
 - **Sprache:** `.md` auf Deutsch, Commits auf Englisch, Sprachdateien im Pack Deutsch und Englisch.
 - **Lizenz:** alle Rechte vorbehalten (`LICENSE`); keine fremden Assets ohne Klärung übernehmen.
 - Bei Unklarheit nicht raten, sondern nachfragen.

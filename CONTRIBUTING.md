@@ -27,7 +27,7 @@ Node.js und pnpm (Versionen in `package.json`):
 
 ```bash
 pnpm install             # Abhängigkeiten (Prettier, ajv)
-pnpm test                # JSON gegen die Schemas in schemas/ prüfen (Geyser-Mappings, Items, Modelle, Sprachdateien)
+pnpm test                # Schemas, Verweise und Geyser-Grundmaterialien prüfen (Liste: scripts/java-base-items.mjs)
 pnpm format              # mit Prettier formatieren (4 Leerzeichen, LF)
 pnpm format:check        # nur prüfen
 pnpm generate:glyph:e2   # bedrock/font/glyph_E2.png aus der Java-Schrift erzeugen (python3, ImageMagick)

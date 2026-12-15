@@ -34,7 +34,7 @@ Node.js ab 22.11 und pnpm 10.34 (`packageManager`, per Corepack); für `pnpm gen
 git clone https://github.com/EnderNationTeam/minecraft-resource-pack.git
 cd minecraft-resource-pack
 pnpm install
-pnpm test           # JSON gegen die Schemas in schemas/ und Pack-Verweise prüfen
+pnpm test           # JSON gegen die Schemas, Pack-Verweise und Geyser-Grundmaterialien prüfen
 pnpm format:check   # Prettier (pnpm format formatiert)
 ```
 
