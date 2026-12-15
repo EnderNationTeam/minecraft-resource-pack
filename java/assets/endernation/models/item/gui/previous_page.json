@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "endernation:item/gui/previous_page",
+        "particle": "endernation:item/gui/previous_page"
+    }
+}

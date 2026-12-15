@@ -176,7 +176,7 @@ function checkGeyserMappings(file) {
                     file,
                     `items.${item}[${i}].model`,
                     definition.model,
-                    "models",
+                    "items",
                     ".json",
                 );
             }

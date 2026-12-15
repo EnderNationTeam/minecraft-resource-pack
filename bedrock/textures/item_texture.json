@@ -199,6 +199,18 @@
         },
         "eg_trash_bin": {
             "textures": "textures/endernation/icons/trash_bin"
+        },
+        "endernation.gui_previous_page": {
+            "textures": "textures/endernation/icons/gui_previous_page"
+        },
+        "endernation.gui_next_page": {
+            "textures": "textures/endernation/icons/gui_next_page"
+        },
+        "endernation.gui_back": {
+            "textures": "textures/endernation/icons/gui_back"
+        },
+        "endernation.gui_close": {
+            "textures": "textures/endernation/icons/gui_close"
         }
     }
 }

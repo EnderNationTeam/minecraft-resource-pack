@@ -47,6 +47,10 @@ Eigene Items liegen je Namespace (`enderguns`, `lobby`) als Definition in `items
 mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`). Ausnahme: der Mülleimer
 in `endernation` liegt als Definition direkt in `items/trash_bin.json` (Modell `models/item/trash_bin.json`) und heißt
 daher `endernation:trash_bin` (so setzt ihn EnderGuns). `endoflife` hat keine eigenen Items, nur Texturen.
+Gemeinsame Menü-Icons liegen im Namespace `endernation` unter `gui/`: `endernation:gui/previous_page`, `next_page`, `back`,
+`close` (Definition `items/gui/<name>.json`, Modell `models/item/gui/`, Textur `textures/item/gui/`); die Framework-Menü-API
+(`MenuIcon`) setzt sie. Bedrock: Mapping in `geysermc/geyser_mappings.json` (Grundmaterial `minecraft:arrow` bzw. `minecraft:barrier`),
+Textur `bedrock/textures/endernation/icons/gui_<name>.png` mit Eintrag `endernation.gui_<name>` in `item_texture.json`.
 Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`minecraft/items/`) sind dafür nicht nötig.
 
 ## Skripte

@@ -172,6 +172,30 @@
                 "model": "enderguns:item/utilities/molotov",
                 "type": "definition"
             }
+        ],
+        "minecraft:arrow": [
+            {
+                "bedrock_identifier": "endernation:gui/previous_page",
+                "model": "endernation:gui/previous_page",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "endernation:gui/next_page",
+                "model": "endernation:gui/next_page",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "endernation:gui/back",
+                "model": "endernation:gui/back",
+                "type": "definition"
+            }
+        ],
+        "minecraft:barrier": [
+            {
+                "bedrock_identifier": "endernation:gui/close",
+                "model": "endernation:gui/close",
+                "type": "definition"
+            }
         ]
     }
 }
