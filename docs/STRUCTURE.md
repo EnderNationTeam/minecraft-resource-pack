@@ -10,18 +10,19 @@
 
 ## Release
 
-Ein Tag `v<major>.<minor>.<patch>` startet den Workflow `release.yaml`:
+Der Workflow `release.yaml` startet bei einem Push auf `main`, dessen Version in `package.json` noch keinen Tag `v<version>` hat
+(der Workflow legt den Tag selbst an), oder bei einem von Hand gesetzten Tag `v<major>.<minor>.<patch>`. Existiert der Tag
+schon, passiert nichts. Release-Notizen entstehen aus den Conventional Commits (git-cliff):
 
 1. `pnpm check:release-tag` prüft: Tag ohne `v` = Version in `package.json` = `header.version` in
    `bedrock/manifest.json`. Weicht etwas ab, gibt es kein Release.
 2. `pnpm test` läuft wie im CI; ein Fehler stoppt das Release.
 3. `java/` wird zu `EnderNation-ResourcePack-Java.zip`, `bedrock/` zu `EnderNation-ResourcePack-Bedrock.mcpack`.
    Versteckte Dateien (`.DS_Store` usw.) fehlen auf jeder Ebene.
-4. Release-Assets: beide Packs, `geyser_mappings.json` aus `geysermc/` und `checksums.txt` (SHA-1 und SHA-256 aller
-   drei Dateien im Format `sha1sum --tag`). Der Release-Text nennt SHA-1 (für `resource-pack-sha1`) und SHA-256 der
-   Packs.
+4. Release-Assets: beide Packs, `geyser_mappings.json` aus `geysermc/` und `SHA256SUMS.txt` (SHA-256 aller drei Dateien,
+   Format `<hex>  <datei>`). Der Release-Text enthält eine SHA-1-Tabelle (SHA-1 des Java-Packs = `resource-pack-sha1`).
 
-Vor dem Tag also Version in `package.json` und `bedrock/manifest.json` (Header und Module) gleich anheben.
+Vor dem Merge auf `main` also Version in `package.json` und `bedrock/manifest.json` (Header und Module) gleich anheben.
 
 ## Schemas
 

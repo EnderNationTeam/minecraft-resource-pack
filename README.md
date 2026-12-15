@@ -38,7 +38,7 @@ pnpm test           # JSON gegen die Schemas in schemas/ und Pack-Verweise prüf
 pnpm format:check   # Prettier (pnpm format formatiert)
 ```
 
-Releases baut der Workflow `release.yaml` aus einem Tag `v<version>` (Ablauf und Prüfsummen:
+Releases baut der Workflow `release.yaml` bei einem Push auf `main` mit neuer Version (Tag `v<version>`) (Ablauf und Prüfsummen:
 [docs/STRUCTURE.md](docs/STRUCTURE.md#release)). Commit-Format und Branches: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 📚 Weitere Doku

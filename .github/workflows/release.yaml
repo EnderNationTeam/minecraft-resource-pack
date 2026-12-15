@@ -1,21 +1,81 @@
-name: Create Release on Tag
+# Release on tag or on a new version: checks and builds the packs, writes release notes
+# from the conventional commits since the previous tag (git-cliff) and creates
+# the GitHub release with the files, a SHA-1 table and a SHA256SUMS.txt.
+#
+# Triggers:
+# - pushing a tag v* (by hand)
+# - a push to main (e.g. merging a pull request) whose version (package.json) has no tag
+#   yet: the release creates the tag v<version> on that commit. Versions with
+#   a suffix become pre-releases (the tag check below only accepts x.y.z, so for
+#   now only plain versions get released). An existing tag = nothing.
+#
+# The release job is the same in the other repositories. To copy it, only change
+# the `env:` block below.
+name: Create Release
 
 on:
     push:
         tags:
             - "v*"
+        branches:
+            - main
+
+env:
+    # --- per repository -------------------------------------------------------
+    RELEASE_NAME: EnderNation Resource Pack # title: "<RELEASE_NAME> <tag>"
+    VERSION_COMMAND: node -p "require('./package.json').version" # prints the version
+    NOTES_HEADER: | # markdown above the changelog
+        ## Installation
+        Java: `EnderNation-ResourcePack-Java.zip` (Server-Resource-Pack, SHA-1 siehe Prüfsummen).
+        Bedrock: `EnderNation-ResourcePack-Bedrock.mcpack` und `geyser_mappings.json` für Geyser.
+    # ---------------------------------------------------------------------------
 
 permissions:
     contents: read
 
 jobs:
-    build:
+    version:
+        name: Version
         runs-on: ubuntu-latest
-        permissions:
-            contents: read
-
+        outputs:
+            tag: ${{ steps.version.outputs.tag }}
+            release: ${{ steps.version.outputs.release }}
+            tagged: ${{ steps.version.outputs.tagged }}
+            version: ${{ steps.version.outputs.version }}
         steps:
-            - name: Checkout Repository
+            - name: Checkout sources
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Tag and whether to release
+              id: version
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  if [ "$GITHUB_REF_TYPE" = tag ]; then
+                    tag="$GITHUB_REF_NAME"; version="${tag#v}"; release=true; tagged=true
+                  else
+                    version=$(bash -c "$VERSION_COMMAND" | tr -d '[:space:]')
+                    if [ -z "$version" ]; then echo "::error::No version found ($VERSION_COMMAND)"; exit 1; fi
+                    tag="v$version"; tagged=false
+                    if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --silent 2>/dev/null; then
+                      release=false
+                      echo "Tag $tag exists, no release"
+                    else
+                      release=true
+                      echo "New version: release $tag"
+                    fi
+                  fi
+                  { echo "tag=$tag"; echo "version=$version"; echo "release=$release"; echo "tagged=$tagged"; } >> "$GITHUB_OUTPUT"
+
+    build:
+        name: Build
+        needs: version
+        if: needs.version.outputs.release == 'true'
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout sources
               uses: actions/checkout@v7
 
             - name: Setup pnpm
@@ -25,89 +85,143 @@ jobs:
               uses: actions/setup-node@v7
               with:
                   node-version: 24.x
-                  cache: "pnpm"
+                  cache: pnpm
 
             - name: Install dependencies
               run: pnpm install --frozen-lockfile --ignore-scripts
 
             # The tag must name the pack version (package.json = bedrock/manifest.json), otherwise no release.
             - name: Check tag against pack version
-              run: pnpm check:release-tag "$GITHUB_REF_NAME"
+              env:
+                  TAG: ${{ needs.version.outputs.tag }}
+              run: pnpm check:release-tag "$TAG"
 
             # Same checks as CI (schemas, references, version sync); a broken pack is never released.
             - name: Test
               run: pnpm test
 
             # Hidden files are left out at every level (e.g. .DS_Store in sub folders), not only at the top.
-            - name: Create Zip file
+            - name: Create packs
               run: |
-                  cd java && zip -r ../minecraft_java.zip . -x ".*" "*/.*" && cd ..
-                  cd bedrock && zip -r ../minecraft_bedrock.zip . -x ".*" "*/.*" && cd ..
+                  mkdir out
+                  (cd java && zip -r ../out/EnderNation-ResourcePack-Java.zip . -x ".*" "*/.*")
+                  (cd bedrock && zip -r ../out/EnderNation-ResourcePack-Bedrock.mcpack . -x ".*" "*/.*")
+                  cp geysermc/geyser_mappings.json out/
 
-            - name: Rename Zips
-              run: |
-                  mv minecraft_java.zip EnderNation-ResourcePack-Java.zip
-                  mv minecraft_bedrock.zip EnderNation-ResourcePack-Bedrock.mcpack
-
-            - name: Archive Release Artifacts
+            - name: Archive release artifacts
               uses: actions/upload-artifact@v7
               with:
-                  name: minecraft_packs
-                  path: |
-                      EnderNation-ResourcePack-Java.zip
-                      EnderNation-ResourcePack-Bedrock.mcpack
-                      geysermc/geyser_mappings.json
+                  name: release-files
+                  path: out/*
+                  if-no-files-found: error
 
+    # ===== everything below is the same in every repository =====
     release:
-        needs: build
+        name: Release
+        needs: [version, build]
         runs-on: ubuntu-latest
         permissions:
             contents: write
         steps:
-            - name: Checkout Repository
+            - name: Checkout with full history
               uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
 
-            - name: Download Release Artifacts
+            - name: Download release artifacts
               uses: actions/download-artifact@v8
               with:
-                  name: minecraft_packs
-                  path: packs
+                  name: release-files
+                  path: downloaded
 
-            # SHA-1 for the release text (Minecraft's resource-pack-sha1), SHA-1 and SHA-256 of every asset in
-            # checksums.txt (BSD format of `sha1sum --tag` / `sha256sum --tag`) for machine checks.
-            - name: Compute checksums
-              id: sums
+            - name: Collect files and checksums
               run: |
-                  cd packs
-                  files=(EnderNation-ResourcePack-Java.zip EnderNation-ResourcePack-Bedrock.mcpack geysermc/geyser_mappings.json)
-                  { sha1sum --tag "${files[@]}"; sha256sum --tag "${files[@]}"; } > checksums.txt
+                  mkdir dist
+                  find downloaded -type f -exec cp -t dist/ {} +
+                  cd dist
                   {
-                      echo "java_sha1=$(sha1sum EnderNation-ResourcePack-Java.zip | awk '{ print $1 }')"
-                      echo "java_sha256=$(sha256sum EnderNation-ResourcePack-Java.zip | awk '{ print $1 }')"
-                      echo "bedrock_sha1=$(sha1sum EnderNation-ResourcePack-Bedrock.mcpack | awk '{ print $1 }')"
-                      echo "bedrock_sha256=$(sha256sum EnderNation-ResourcePack-Bedrock.mcpack | awk '{ print $1 }')"
-                  } >> "$GITHUB_OUTPUT"
+                    echo '| Datei | SHA-1 |'
+                    echo '| --- | --- |'
+                    for f in *; do
+                      echo "| \`$f\` | \`$(sha1sum -- "$f" | cut -d' ' -f1)\` |"
+                    done
+                  } > "$RUNNER_TEMP/CHECKSUMS.md"
+                  sha256sum -- * > SHA256SUMS.txt
+                  ls -l
 
-            - name: Create Release
+            - name: Write git-cliff config
+              env:
+                  REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+              run: |
+                  cat > "$RUNNER_TEMP/cliff.toml" <<'EOF'
+                  [changelog]
+                  body = """
+                  {% for group, commits in commits | group_by(attribute="group") %}
+                  ### {{ group | striptags | trim | upper_first }}
+                  {% for commit in commits %}
+                  - {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | split(pat="\n") | first | trim | upper_first }}\
+                  {% endfor %}
+                  {% endfor %}
+                  {% if previous.version %}
+                  **Alle Änderungen:** [{{ previous.version }}...{{ version }}](@REPO_URL@/compare/{{ previous.version }}...{{ version }})
+                  {% endif %}
+                  """
+                  trim = true
+                  postprocessors = [
+                    { pattern = '\(#(\d+)\)', replace = "([#${1}](@REPO_URL@/pull/${1}))" },
+                  ]
+
+                  [git]
+                  conventional_commits = true
+                  filter_unconventional = false
+                  commit_preprocessors = [
+                    { pattern = '\[AI\]\s*', replace = "" },
+                  ]
+                  commit_parsers = [
+                    { message = "^feat", group = "<!-- 0 -->✨ Neue Features" },
+                    { message = "^fix", group = "<!-- 1 -->🐛 Bugfixes" },
+                    { message = "^perf", group = "<!-- 2 -->⚡ Performance" },
+                    { message = "^refactor", group = "<!-- 3 -->♻️ Umbau" },
+                    { message = "^docs", group = "<!-- 4 -->📝 Dokumentation" },
+                    { message = "^test", group = "<!-- 5 -->🧪 Tests" },
+                    { message = "^(chore|ci|build|style)", group = "<!-- 6 -->🧹 Wartung" },
+                    { message = "^Merge", skip = true },
+                    { message = ".*", group = "<!-- 7 -->Sonstiges" },
+                  ]
+                  tag_pattern = "v?[0-9].*"
+                  sort_commits = "oldest"
+                  EOF
+                  sed -i "s|@REPO_URL@|$REPO_URL|g" "$RUNNER_TEMP/cliff.toml"
+
+            - name: Generate changelog
+              uses: orhun/git-cliff-action@v4
+              with:
+                  config: ${{ runner.temp }}/cliff.toml
+                  # tag push: the tagged commit; new version: everything since the last tag under the new tag
+                  args: ${{ needs.version.outputs.tagged == 'true' && '--current' || format('--unreleased --tag {0}', needs.version.outputs.tag) }} --strip header
+              env:
+                  OUTPUT: ${{ runner.temp }}/CHANGES.md
+
+            - name: Compose release notes
+              run: |
+                  {
+                    if [ -n "$NOTES_HEADER" ]; then printf '%s\n\n' "$NOTES_HEADER"; fi
+                    cat "$RUNNER_TEMP/CHANGES.md"
+                    printf '\n\n### Prüfsummen\n\n'
+                    cat "$RUNNER_TEMP/CHECKSUMS.md"
+                  } > "$RUNNER_TEMP/NOTES.md"
+                  cat "$RUNNER_TEMP/NOTES.md"
+
+            - name: Create release
               uses: softprops/action-gh-release@v3
               with:
-                  tag_name: ${{ github.ref_name }}
-                  name: Release ${{ github.ref_name }}
-                  draft: false
-                  prerelease: false
-                  files: |
-                      packs/EnderNation-ResourcePack-Java.zip
-                      packs/EnderNation-ResourcePack-Bedrock.mcpack
-                      packs/geysermc/geyser_mappings.json
-                      packs/checksums.txt
-                  body: |
-                      This is an automatically generated release.
-
-                      **EnderNation-ResourcePack-Java.zip SHA-1:** `${{ steps.sums.outputs.java_sha1 }}`
-                      **EnderNation-ResourcePack-Java.zip SHA-256:** `${{ steps.sums.outputs.java_sha256 }}`
-                      **EnderNation-ResourcePack-Bedrock.mcpack SHA-1:** `${{ steps.sums.outputs.bedrock_sha1 }}`
-                      **EnderNation-ResourcePack-Bedrock.mcpack SHA-256:** `${{ steps.sums.outputs.bedrock_sha256 }}`
-
-                      All checksums (SHA-1 and SHA-256, also of `geyser_mappings.json`): `checksums.txt`.
-
-                      _Generated by GitHub Actions._
+                  tag_name: ${{ needs.version.outputs.tag }}
+                  # a new tag is created on this commit
+                  target_commitish: ${{ github.sha }}
+                  name: ${{ env.RELEASE_NAME }} ${{ needs.version.outputs.tag }}
+                  # tags with a suffix (v2.0.0-SNAPSHOT, v1.0.0-rc1) are pre-releases
+                  prerelease: ${{ contains(needs.version.outputs.tag, '-') }}
+                  body_path: ${{ runner.temp }}/NOTES.md
+                  files: dist/*
+                  fail_on_unmatched_files: true

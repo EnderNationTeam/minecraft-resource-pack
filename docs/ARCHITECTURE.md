@@ -10,7 +10,7 @@ java/ ──────► EnderNation-ResourcePack-Java.zip ──────
 bedrock/ ───► EnderNation-ResourcePack-Bedrock.mcpack ─► Bedrock-Clients (über GeyserMC)
 geysermc/ ──► geyser_mappings.json ───────────────────► GeyserMC (Java-Item → Bedrock-Item)
                   ▲
-       Tag v<version> → release.yaml (Tag-Prüfung, pnpm test, Zips, checksums.txt) → GitHub-Release
+       Push auf main mit neuer Version (oder Tag v<version>) → release.yaml → GitHub-Release
 ```
 
 Das Pack enthält nur Daten (JSON, PNG, Sounds), keinen Code. Die Release-Assets unter `releases/latest/download/`

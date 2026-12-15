@@ -12,8 +12,8 @@ Kurzfassung für das Resource-Pack. Die Java-Repos des EnderNation-Netzwerks hab
 | `ai-refactor` | laufendes Refactoring (Aufräumen ohne Verhaltensänderung) |
 
 Weitere Branches gibt es nicht: Abspaltungen und Sicherungen werden als annotierter Tag `archive/<name>`
-aufbewahrt. Kein Force-Push, kein Umschreiben der Historie. Releases entstehen aus Tags (`vX.Y.Z`, Workflow
-`release.yaml`) – Tags nur nach Absprache.
+aufbewahrt. Kein Force-Push, kein Umschreiben der Historie. Releases entstehen per Push auf `main` mit neuer Version
+(Tag `vX.Y.Z` legt der Workflow `release.yaml` an) – Tags und Versionssprünge nur nach Absprache.
 
 ## Commits
 
