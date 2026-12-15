@@ -51,11 +51,15 @@ Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-D
 Eigene Items liegen je Namespace (`enderguns`, `lobby`) als Definition in `items/item/…` und Modell in `models/item/…`
 mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`). Ausnahme: der Mülleimer
 in `endernation` liegt als Definition direkt in `items/trash_bin.json` (Modell `models/item/trash_bin.json`) und heißt
-daher `endernation:trash_bin` (so setzt ihn EnderGuns). `endoflife` hat keine eigenen Items, nur Texturen.
+daher `endernation:trash_bin` (so setzt ihn EnderGuns, Grundmaterial Papier; auf Bedrock 3D über das Attachable
+`endernation:trash_bin`, Icon `endernation.trash_bin`). `endoflife` hat keine eigenen Items, nur Texturen.
 Gemeinsame Menü-Icons liegen im Namespace `endernation` unter `gui/`: `endernation:gui/previous_page`, `next_page`, `back`,
-`close` (Definition `items/gui/<name>.json`, Modell `models/item/gui/`, Textur `textures/item/gui/`); die Framework-Menü-API
-(`MenuIcon`) setzt sie. Bedrock: Mapping in `geysermc/geyser_mappings.json` (Grundmaterial `minecraft:arrow` bzw. `minecraft:barrier`),
-Textur `bedrock/textures/endernation/icons/gui_<name>.png` mit Eintrag `endernation.gui_<name>` in `item_texture.json`.
+`close`, `info` („i“ im Kreis), `confirm` (grüner Haken), `cancel` (rotes Kreuz) (Definition `items/gui/<name>.json`, Modell
+`models/item/gui/`, Textur `textures/item/gui/`, 16×16); die Framework-Menü-API (`MenuIcon`) setzt sie. Bedrock: Mapping in
+`geysermc/geyser_mappings.json` unter dem Grundmaterial aus `MenuIcon` (`arrow`, `barrier`, `book`, `lime_concrete`,
+`red_concrete`), Textur `bedrock/textures/endernation/icons/gui_<name>.png` (gleiche Datei wie Java) mit Eintrag
+`endernation.gui_<name>` in `item_texture.json`. Lobby-Items (`lobby:item/coin`, `lobby:item/navigator/spawn`) haben ihre
+Bedrock-Textur unter `bedrock/textures/lobby/item/` (Kopie der Java-Textur, Eintrag `lobby.item_<pfad mit _>`).
 Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`minecraft/items/`) sind dafür nicht nötig.
 
 ## Geyser-Mappings
@@ -68,7 +72,7 @@ Raketen-Munition: `ghast_tear` im Shop, `tnt` gekauft; Rauchgranate `ghast_tear`
 eigene Definition; die erste heißt wie das Modell, weitere `<modell>_<java-item>` mit `bedrock_options.icon` des Modells
 (Bedrock-Kennungen müssen eindeutig sein). Das Icon ist sonst die Kennung mit `:` → `.` und `/` → `_` (Eintrag in
 `bedrock/textures/item_texture.json`). Pack-Modelle ohne Mapping stehen mit Grund in `WITHOUT_GEYSER_MAPPING`
-(z. B. `bandage`, `bullet`: setzt kein Plugin). Ändert ein Plugin ein Grundmaterial, Liste und Mapping im selben Zug
+(`bandage`, `bullet`: setzt kein Plugin). Ändert ein Plugin ein Grundmaterial, Liste und Mapping im selben Zug
 anpassen; `pnpm check:geyser` prüft beides gegeneinander.
 
 ## Skripte

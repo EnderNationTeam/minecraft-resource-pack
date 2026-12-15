@@ -71,6 +71,16 @@ export const JAVA_BASE_ITEMS = {
     "endernation:gui/next_page": ["minecraft:arrow"],
     "endernation:gui/back": ["minecraft:arrow"],
     "endernation:gui/close": ["minecraft:barrier"],
+    "endernation:gui/info": ["minecraft:book"],
+    "endernation:gui/confirm": ["minecraft:lime_concrete"],
+    "endernation:gui/cancel": ["minecraft:red_concrete"],
+
+    // EnderGuns trash/TrashBins (tool and shown item are paper); Bedrock holds it as 3D attachable.
+    "endernation:trash_bin": ["minecraft:paper"],
+
+    // UselessPlugin display/Item (checkpoint coin) and LobbySystem navigator/NavigatorMenu (spawn entry).
+    "lobby:item/coin": ["minecraft:sunflower"],
+    "lobby:item/navigator/spawn": ["minecraft:lodestone"],
 };
 
 /** Pack item models without a Geyser mapping, with the reason; a mapping for them is an error. */
@@ -78,9 +88,4 @@ export const WITHOUT_GEYSER_MAPPING = {
     "enderguns:item/special/bullet":
         "no plugin sets it; the SwornGuns bullet is a snowball with custom_model_data 1",
     "enderguns:item/utilities/bandage": "no plugin sets it",
-    "endernation:trash_bin":
-        "EnderGuns trash bin (paper): not mapped for Bedrock yet",
-    "lobby:item/coin": "UselessPlugin coin (sunflower): no Bedrock texture yet",
-    "lobby:item/navigator/spawn":
-        "LobbySystem navigator (lodestone): no Bedrock texture yet",
 };

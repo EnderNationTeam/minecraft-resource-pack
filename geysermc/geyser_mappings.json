@@ -313,6 +313,48 @@
                 "model": "endernation:gui/close",
                 "type": "definition"
             }
+        ],
+        "minecraft:book": [
+            {
+                "bedrock_identifier": "endernation:gui/info",
+                "model": "endernation:gui/info",
+                "type": "definition"
+            }
+        ],
+        "minecraft:lime_concrete": [
+            {
+                "bedrock_identifier": "endernation:gui/confirm",
+                "model": "endernation:gui/confirm",
+                "type": "definition"
+            }
+        ],
+        "minecraft:red_concrete": [
+            {
+                "bedrock_identifier": "endernation:gui/cancel",
+                "model": "endernation:gui/cancel",
+                "type": "definition"
+            }
+        ],
+        "minecraft:paper": [
+            {
+                "bedrock_identifier": "endernation:trash_bin",
+                "model": "endernation:trash_bin",
+                "type": "definition"
+            }
+        ],
+        "minecraft:sunflower": [
+            {
+                "bedrock_identifier": "lobby:item/coin",
+                "model": "lobby:item/coin",
+                "type": "definition"
+            }
+        ],
+        "minecraft:lodestone": [
+            {
+                "bedrock_identifier": "lobby:item/navigator/spawn",
+                "model": "lobby:item/navigator/spawn",
+                "type": "definition"
+            }
         ]
     }
 }
