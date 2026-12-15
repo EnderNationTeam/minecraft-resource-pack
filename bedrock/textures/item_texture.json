@@ -17,6 +17,9 @@
         "enderguns.item_utilities_advanced_medikit": {
             "textures": "textures/item/utilities/advanced_medikit"
         },
+        "enderguns.item_utilities_medikit": {
+            "textures": "textures/item/utilities/medikit"
+        },
         "enderguns.item_rifles_p90": {
             "textures": "textures/item/rifles/p90"
         },

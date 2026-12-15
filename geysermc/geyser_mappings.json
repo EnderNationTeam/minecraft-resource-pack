@@ -173,6 +173,13 @@
                 "type": "definition"
             }
         ],
+        "minecraft:golden_apple": [
+            {
+                "bedrock_identifier": "enderguns:item/utilities/medikit",
+                "model": "enderguns:item/utilities/medikit",
+                "type": "definition"
+            }
+        ],
         "minecraft:arrow": [
             {
                 "bedrock_identifier": "endernation:gui/previous_page",
