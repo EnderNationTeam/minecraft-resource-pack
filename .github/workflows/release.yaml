@@ -8,6 +8,8 @@
 #   yet: the release creates the tag v<version> on that commit. Versions with
 #   a suffix become pre-releases (the tag check below only accepts x.y.z, so for
 #   now only plain versions get released). An existing tag = nothing.
+# Only a clear "not found" (HTTP 404) of the tag or the release counts as missing; any other answer
+# (network, rate limit, token) stops the run, so an existing release is never built again with other bytes.
 #
 # The release job is the same in the other repositories. To copy it, only change
 # the `env:` block below.
@@ -33,6 +35,11 @@ env:
 permissions:
     contents: read
 
+# A hand-pushed tag and a push to main must not build the same release at the same time.
+concurrency:
+    group: release-${{ github.repository }}
+    cancel-in-progress: false
+
 jobs:
     version:
         name: Version
@@ -53,19 +60,35 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
+                  # HTTP status of a GitHub API path: 200 = exists, 404 = missing, anything else stops the run.
+                  status() {
+                    curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
+                      -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/$1"
+                  }
+                  # exists <api path> <what>: true/false, or exits on any other answer than 200/404.
+                  exists() {
+                    code=$(status "$1") || code=error
+                    case "$code" in
+                      200) echo true ;;
+                      404) echo false ;;
+                      *) echo "::error::Could not check $2 (HTTP $code), stopping" >&2; exit 1 ;;
+                    esac
+                  }
                   if [ "$GITHUB_REF_TYPE" = tag ]; then
-                    tag="$GITHUB_REF_NAME"; version="${tag#v}"; release=true; tagged=true
+                    tag="$GITHUB_REF_NAME"; version="${tag#v}"; tagged=true
+                    known=$(exists "releases/tags/$tag" "release $tag") || exit 1
                   else
                     version=$(bash -c "$VERSION_COMMAND" | tr -d '[:space:]')
                     if [ -z "$version" ]; then echo "::error::No version found ($VERSION_COMMAND)"; exit 1; fi
                     tag="v$version"; tagged=false
-                    if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --silent 2>/dev/null; then
-                      release=false
-                      echo "Tag $tag exists, no release"
-                    else
-                      release=true
-                      echo "New version: release $tag"
-                    fi
+                    known=$(exists "git/ref/tags/$tag" "tag $tag") || exit 1
+                  fi
+                  if [ "$known" = true ]; then
+                    release=false
+                    echo "$tag is already released, nothing to do"
+                  else
+                    release=true
+                    echo "New version: release $tag"
                   fi
                   { echo "tag=$tag"; echo "version=$version"; echo "release=$release"; echo "tagged=$tagged"; } >> "$GITHUB_OUTPUT"
 
@@ -101,12 +124,21 @@ jobs:
               run: pnpm test
 
             # Hidden files are left out at every level (e.g. .DS_Store in sub folders), not only at the top.
+            # Reproducible: the same commit gives the same bytes (sorted names, commit time, no extra fields),
+            # so the SHA-1 in the servers' resource-pack-sha1 stays valid for a version.
+            # SHA1SUMS.txt holds the SHA-1 of every file for scripts (Java pack = resource-pack-sha1).
             - name: Create packs
               run: |
                   mkdir out
-                  (cd java && zip -r ../out/EnderNation-ResourcePack-Java.zip . -x ".*" "*/.*")
-                  (cd bedrock && zip -r ../out/EnderNation-ResourcePack-Bedrock.mcpack . -x ".*" "*/.*")
+                  epoch=$(git log -1 --format=%ct)
+                  pack() {
+                    (cd "$1" && find . -mindepth 1 -exec touch -h -d "@$epoch" {} + \
+                      && find . -mindepth 1 ! -path '*/.*' | sed 's#^\./##' | LC_ALL=C sort | zip -X -q "../out/$2" -@)
+                  }
+                  pack java EnderNation-ResourcePack-Java.zip
+                  pack bedrock EnderNation-ResourcePack-Bedrock.mcpack
                   cp geysermc/geyser_mappings.json out/
+                  (cd out && sha1sum -- * > SHA1SUMS.txt)
 
             - name: Archive release artifacts
               uses: actions/upload-artifact@v7

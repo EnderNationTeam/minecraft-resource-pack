@@ -12,15 +12,19 @@
 
 Der Workflow `release.yaml` startet bei einem Push auf `main`, dessen Version in `package.json` noch keinen Tag `v<version>` hat
 (der Workflow legt den Tag selbst an), oder bei einem von Hand gesetzten Tag `v<major>.<minor>.<patch>`. Existiert der Tag
-schon, passiert nichts. Release-Notizen entstehen aus den Conventional Commits (git-cliff):
+(bei einem Tag-Push: das Release) schon, passiert nichts; nur ein klares „nicht gefunden“ (HTTP 404) gilt als fehlend, jede
+andere Antwort der GitHub-API (Netz, Rate-Limit, Token) bricht den Lauf ab. Zwei Läufe für dasselbe Repo warten aufeinander
+(`concurrency`). Release-Notizen entstehen aus den Conventional Commits (git-cliff):
 
 1. `pnpm check:release-tag` prüft: Tag ohne `v` = Version in `package.json` = `header.version` in
    `bedrock/manifest.json`. Weicht etwas ab, gibt es kein Release.
 2. `pnpm test` läuft wie im CI; ein Fehler stoppt das Release.
 3. `java/` wird zu `EnderNation-ResourcePack-Java.zip`, `bedrock/` zu `EnderNation-ResourcePack-Bedrock.mcpack`.
-   Versteckte Dateien (`.DS_Store` usw.) fehlen auf jeder Ebene.
-4. Release-Assets: beide Packs, `geyser_mappings.json` aus `geysermc/` und `SHA256SUMS.txt` (SHA-256 aller drei Dateien,
-   Format `<hex>  <datei>`). Der Release-Text enthält eine SHA-1-Tabelle (SHA-1 des Java-Packs = `resource-pack-sha1`).
+   Versteckte Dateien (`.DS_Store` usw.) fehlen auf jeder Ebene. Die Archive sind reproduzierbar (Namen sortiert, Zeit =
+   Commit-Zeit, `zip -X`): derselbe Stand ergibt dieselben Bytes und dieselbe SHA-1.
+4. Release-Assets: beide Packs, `geyser_mappings.json` aus `geysermc/`, `SHA1SUMS.txt` (SHA-1 der drei Dateien, die
+   Zeile des Java-Packs = `resource-pack-sha1`) und `SHA256SUMS.txt` (SHA-256 aller Dateien); Format je `<hex>  <datei>`.
+   Der Release-Text enthält zusätzlich eine SHA-1-Tabelle.
 
 Vor dem Merge auf `main` also Version in `package.json` und `bedrock/manifest.json` (Header und Module) gleich anheben.
 
