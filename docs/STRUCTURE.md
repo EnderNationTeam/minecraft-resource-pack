@@ -28,6 +28,10 @@ andere Antwort der GitHub-API (Netz, Rate-Limit, Token) bricht den Lauf ab. Zwei
 
 Vor dem Merge auf `main` also Version in `package.json` und `bedrock/manifest.json` (Header und Module) gleich anheben.
 
+Fremd-Actions mit Schreibrecht im Release (`orhun/git-cliff-action`, `softprops/action-gh-release`) stehen auf einem
+festen Commit-SHA mit der Version als Kommentar; zum Aktualisieren den SHA des neuen Tags eintragen. Die Actions von
+GitHub (`actions/*`) und `pnpm/action-setup` bleiben auf der Hauptversion.
+
 ## Schemas
 
 `pnpm test` (`scripts/validate-json.mjs`) prüft jede Datei gegen ihr Schema; VS Code nutzt dieselben lokalen Schemas
