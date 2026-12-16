@@ -227,7 +227,7 @@ jobs:
                   sed -i "s|@REPO_URL@|$REPO_URL|g" "$RUNNER_TEMP/cliff.toml"
 
             - name: Generate changelog
-              uses: orhun/git-cliff-action@v4
+              uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
               with:
                   config: ${{ runner.temp }}/cliff.toml
                   # tag push: the tagged commit; new version: everything since the last tag under the new tag
@@ -246,7 +246,7 @@ jobs:
                   cat "$RUNNER_TEMP/NOTES.md"
 
             - name: Create release
-              uses: softprops/action-gh-release@v3
+              uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
               with:
                   tag_name: ${{ needs.version.outputs.tag }}
                   # a new tag is created on this commit
