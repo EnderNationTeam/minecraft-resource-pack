@@ -79,6 +79,9 @@ Gemeinsame Menü-Icons liegen im Namespace `endernation` unter `gui/`: `endernat
 `endernation.gui_<name>` in `item_texture.json`. Lobby-Items (`lobby:item/coin`, `lobby:item/navigator/spawn`) haben ihre
 Bedrock-Textur unter `bedrock/textures/lobby/item/` (Kopie der Java-Textur, Eintrag `lobby.item_<pfad mit _>`).
 Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`minecraft/items/`) sind dafür nicht nötig.
+Die Bedrock-Formulare des Frameworks nehmen diese Texturen als Knopf-Bilder und leiten den Pfad aus dem Modell ab
+(`lobby:item/…` → `textures/lobby/item/…`, `enderguns:item/…` → `textures/item/…`, `endernation:gui/<name>` →
+`textures/endernation/icons/gui_<name>`): beim Verschieben dieser Ordner die Regel im Framework (`UiImages`) mitziehen.
 
 ## Geyser-Mappings
 
