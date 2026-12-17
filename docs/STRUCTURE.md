@@ -4,7 +4,7 @@
 | ----------------- | ------------------------------------------------------------------------ |
 | `java/`           | Resource-Pack für die Java Edition                                       |
 | `bedrock/`        | Resource-Pack für die Bedrock Edition                                    |
-| `bedrock-mobile/` | Touch-Fassung: Dateien, die `bedrock/` ersetzen (Manifest, Rang-Bilder)  |
+| `bedrock-mobile/` | Touch-Fassung: Dateien, die `bedrock/` ersetzen (Manifest, Glyphen)      |
 | `geysermc/`       | Item-Mappings für GeyserMC                                               |
 | `schemas/`        | JSON-Schemas für `pnpm test` und die Editor-Prüfung (`.vscode/`)         |
 | `scripts/`        | Hilfsskripte, z. B. Bedrock-Schriftzeichen aus der Java-Schrift erzeugen |
@@ -32,15 +32,29 @@ Vor dem Merge auf `main` also Version in `package.json`, `bedrock/manifest.json`
 (Header und Module) gleich anheben. Ändert sich `bedrock/` oder `bedrock-mobile/`, gleich mit anheben: Bedrock-Clients
 laden ein Pack mit bekannter UUID und Version nicht neu (`pnpm check:bedrock-version` prüft das gegen den letzten Tag).
 
+## Schrift auf Bedrock
+
+Bedrock zeigt eine Glyphen-Seite mit fester Pixeldichte: je größer das Bild, desto größer die Zeichen. Bei der
+2560er-Seite `bedrock/font/glyph_E2.png` entsprechen etwa 2 Bildpunkte einem GUI-Pixel (`ATLAS_PX_PER_GUI_PX` in
+`scripts/generate_glyph_e2.py`). Zeichen, die in einer Textzeile stehen (Java-`height` bis 9: Rang-Bilder,
+Scoreboard-Überschriften), bekommt Bedrock deshalb so groß wie auf Java; größere Zeichen (Hotbar, Logos) werden wie
+bisher auf höchstens das Doppelte gestreckt. Neu erzeugen nach einer Änderung der Java-Schrift: `pnpm generate:glyph:e2`
+und `pnpm generate:glyph:e2 --variant mobile`.
+
 ## Touch-Fassung (Bedrock)
 
-Auf Handys und Tablets sind die Rang-Bilder im Scoreboard und Chat zu groß, unter Windows nicht. Deshalb gibt es ein
-zweites Bedrock-Pack: `bedrock/` mit den Dateien aus `bedrock-mobile/` darüber. Es hat eigene UUIDs (Header und Modul)
-und dieselbe Version; heute ersetzt es nur `font/glyph_E2.png`, in dem die Rang-Glyphen (`endernation:font/tags/ranks/`)
-halb so groß sind (`MOBILE_RANK_SCALE` in `scripts/generate_glyph_e2.py`, linker Rand bleibt). Neu erzeugen nach einer
-Änderung der Java-Schrift: `pnpm generate:glyph:e2` und `pnpm generate:glyph:e2 --variant mobile`. ProxyEnderCore
-schickt Geyser-Sitzungen mit Touch-Eingabe dieses Pack statt des normalen (Geyser-API, je Sitzung); ohne ProxyEnderCore
-bekommen alle das normale Pack.
+`bedrock/` mit den Dateien aus `bedrock-mobile/` darüber, eigene UUIDs (Header und Modul), dieselbe Version; ersetzt nur
+`font/glyph_E2.png`. Seit 1.0.8 sind die Glyphen dort dieselben wie im normalen Pack (Rang-Bilder auf allen Bedrock-Geräten
+klein); die Fassung bleibt nur, solange ProxyEnderCore Geyser-Sitzungen mit Touch-Eingabe noch dieses Pack schickt, und
+fällt danach weg.
+
+## Waffen auf Bedrock
+
+Die Attachables `bedrock/attachables/enderguns.item_*.json` (Kennung = `bedrock_identifier` der Geyser-Mappings) nutzen
+die Geometrien `models/entity/endernation/generated/<name>.geo.json` (Knochen `anchor` → `display_x/y/z` wie beim
+Konverter java2bedrock) und die Animationen `animations/endernation/<name>.animation.json`. Die Animationen sind die
+`display`-Werte des Java-Modells (`firstperson_righthand` usw.) umgerechnet; ändert sich `display` im Java-Modell, die
+Animation mit anpassen.
 
 Fremd-Actions mit Schreibrecht im Release (`orhun/git-cliff-action`, `softprops/action-gh-release`) stehen auf einem
 festen Commit-SHA mit der Version als Kommentar; zum Aktualisieren den SHA des neuen Tags eintragen. Die Actions von

@@ -1,34 +1,46 @@
 {
-    "format_version": "1.21.0",
+    "format_version": "1.10.0",
     "minecraft:attachable": {
         "description": {
             "identifier": "enderguns:item/shotguns/remington_870",
             "materials": {
-                "default": "entity",
+                "default": "entity_alphatest_one_sided",
                 "enchanted": "entity_alphatest_glint"
             },
             "textures": {
-                "default": "textures/item/shotguns/remington_870_stitched",
+                "default": "textures/endernation/generated/remington_870",
                 "enchanted": "textures/misc/enchanted_item_glint"
             },
             "geometry": {
-                "default": "geometry.enderguns.item_shotguns_remington_870"
+                "default": "geometry.endernation.remington_870"
             },
             "animations": {
-                "head": "animation.enderguns.item_shotguns_remington_870.head",
-                "third_person": "animation.enderguns.item_shotguns_remington_870.hold_third_person",
-                "first_person": "animation.enderguns.item_shotguns_remington_870.hold_first_person"
+                "firstperson_righthand": "animation.endernation.remington_870.firstperson_righthand",
+                "firstperson_lefthand": "animation.endernation.remington_870.firstperson_lefthand",
+                "thirdperson_righthand": "animation.endernation.remington_870.thirdperson_righthand",
+                "thirdperson_lefthand": "animation.endernation.remington_870.thirdperson_lefthand",
+                "head": "animation.endernation.remington_870.head",
+                "hide_head": "animation.endernation.remington_870.hide_head"
             },
             "scripts": {
                 "animate": [
                     {
-                        "first_person": "context.is_first_person == 1.0"
+                        "firstperson_righthand": "c.is_first_person && c.item_slot == 'main_hand'"
                     },
                     {
-                        "third_person": "context.is_first_person == 0.0 && context.item_slot != 'head'"
+                        "firstperson_lefthand": "c.is_first_person && c.item_slot == 'off_hand'"
                     },
                     {
-                        "head": "context.is_first_person == 0.0 && context.item_slot == 'head'"
+                        "thirdperson_righthand": "!c.is_first_person && c.item_slot == 'main_hand'"
+                    },
+                    {
+                        "thirdperson_lefthand": "!c.is_first_person && c.item_slot == 'off_hand'"
+                    },
+                    {
+                        "head": "!c.is_first_person && c.item_slot == 'head'"
+                    },
+                    {
+                        "hide_head": "c.is_first_person && c.item_slot == 'head'"
                     }
                 ]
             },

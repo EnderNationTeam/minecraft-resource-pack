@@ -4,7 +4,7 @@
         "name": "endernation-mobile",
         "description": "§3Ender§bNation §a- §bResource Pack (Touch)",
         "uuid": "4330a390-f3be-49dd-96ec-3283d7543861",
-        "version": [1, 0, 7],
+        "version": [1, 0, 8],
         "min_engine_version": [1, 21, 0]
     },
     "modules": [
@@ -13,7 +13,7 @@
             "description": "§3Ender§bNation §a- §bResource Pack (Touch)",
             "type": "resources",
             "uuid": "c835d8d2-c5e8-4a85-9446-487397be3362",
-            "version": [1, 0, 7]
+            "version": [1, 0, 8]
         }
     ]
 }

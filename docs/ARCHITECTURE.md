@@ -25,8 +25,8 @@ sind die feste Adresse für Spieler und für die Website (Download-Seite, `front
   wie den Mülleimer). Ein Schlüssel ändert sich nur zusammen mit den Plugins, die ihn setzen
   ([MIGRATION-V1.md](MIGRATION-V1.md)).
 - **Schrift:** eigene Zeichen stehen in `java/assets/minecraft/font/default.json`; die
-  Bedrock-Fassung (`bedrock/font/glyph_E2.png`) wird daraus erzeugt (`pnpm generate:glyph:e2`), die Fassung für
-  Touch-Geräte mit halb so großen Rang-Bildern (`bedrock-mobile/font/glyph_E2.png`) mit
+  Bedrock-Fassung (`bedrock/font/glyph_E2.png`) wird daraus erzeugt (`pnpm generate:glyph:e2`), Zeichen einer Textzeile
+  so groß wie auf Java; die Touch-Fassung (`bedrock-mobile/font/glyph_E2.png`, heute gleich) mit
   `pnpm generate:glyph:e2 --variant mobile`.
 - **Bedrock:** `geysermc/geyser_mappings.json` ordnet je Vanilla-Item jedem Modell (`model`, gleicher Schlüssel wie
   `item_model`) ein Bedrock-Item (`bedrock_identifier`) aus `bedrock/` zu. Das Vanilla-Item muss das Grundmaterial sein,

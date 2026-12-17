@@ -18,8 +18,8 @@
 ## 📱 Bedrock Edition
 
 Jedes Release enthält zusätzlich `EnderNation-ResourcePack-Bedrock.mcpack` und `geyser_mappings.json` für den
-Server (GeyserMC) sowie `EnderNation-ResourcePack-Bedrock-Mobile.mcpack` mit kleineren Rang-Bildern für Touch-Geräte
-(Handy, Tablet), das ProxyEnderCore je Sitzung statt des normalen Packs schickt.
+Server (GeyserMC) sowie `EnderNation-ResourcePack-Bedrock-Mobile.mcpack` für Touch-Geräte (Handy, Tablet), das ProxyEnderCore je Sitzung
+statt des normalen Packs schickt (Inhalt heute gleich).
 
 ## ⚠️ Hinweis
 
