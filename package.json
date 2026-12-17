@@ -1,17 +1,18 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
     "name": "minecraft-resource-pack",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "Offizielles EnderNation Resource Pack für Minecraft Java & Bedrock Edition",
     "scripts": {
-        "test": "pnpm run validate:json && pnpm run check:pack && pnpm run check:geyser",
+        "test": "pnpm run validate:json && pnpm run check:pack && pnpm run check:geyser && pnpm run check:bedrock-version",
         "generate:glyph:e2": "python3 scripts/generate_glyph_e2.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
         "validate:json": "node scripts/validate-json.mjs",
         "check:pack": "node scripts/check-pack.mjs",
         "check:geyser": "node scripts/check-geyser-mappings.mjs",
-        "check:release-tag": "node scripts/check-release-tag.mjs"
+        "check:release-tag": "node scripts/check-release-tag.mjs",
+        "check:bedrock-version": "node scripts/check-bedrock-version.mjs"
     },
     "repository": {
         "type": "git",

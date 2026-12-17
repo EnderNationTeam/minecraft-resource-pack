@@ -36,6 +36,10 @@ const CHECKS = [
         files: "bedrock/manifest.json",
     },
     {
+        schema: "schemas/bedrock-manifest.schema.json",
+        files: "bedrock-mobile/manifest.json",
+    },
+    {
         schema: "schemas/java-pack-mcmeta.schema.json",
         files: "java/pack.mcmeta",
     },

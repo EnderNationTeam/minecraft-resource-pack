@@ -1,10 +1,13 @@
 // Consistency checks that JSON schemas cannot express:
-// version sync (package.json = bedrock/manifest.json), referenced textures/models/sounds exist,
+// version sync (package.json = bedrock/manifest.json = bedrock-mobile/manifest.json), the touch variant
+// bedrock-mobile/ has its own UUIDs and only replaces files of bedrock/, referenced textures/models/sounds exist,
 // glyph escapes in Java fonts are valid.
 // Usage: node scripts/check-pack.mjs
 // Exits with 1 and prints file + key for every problem.
 
-import { existsSync, globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync, statSync } from "node:fs";
+
+const MOBILE = "bedrock-mobile";
 
 const errors = [];
 
@@ -44,7 +47,12 @@ function checkVersions() {
         .version.split(".")
         .map(Number);
     const expected = JSON.stringify([major, minor, patch]);
-    const manifest = readJson("bedrock/manifest.json");
+    checkManifestVersions("bedrock/manifest.json", expected);
+    checkManifestVersions(`${MOBILE}/manifest.json`, expected);
+}
+
+function checkManifestVersions(file, expected) {
+    const manifest = readJson(file);
     const versions = [
         ["header.version", manifest.header?.version],
         ...(manifest.modules ?? []).map((module, i) => [
@@ -55,10 +63,44 @@ function checkVersions() {
     for (const [key, value] of versions) {
         if (JSON.stringify(value) !== expected) {
             fail(
-                "bedrock/manifest.json",
+                file,
                 key,
                 `${JSON.stringify(value)} differs from package.json version ${expected}`,
             );
+        }
+    }
+}
+
+/** UUIDs of a manifest: header and modules. */
+function manifestUuids(file) {
+    const manifest = readJson(file);
+    return [
+        manifest.header?.uuid,
+        ...(manifest.modules ?? []).map((module) => module.uuid),
+    ];
+}
+
+/**
+ * The touch variant is bedrock/ with the files of bedrock-mobile/ on top: own UUIDs (Bedrock caches packs by UUID and
+ * version), and every other file replaces one of bedrock/ (a new file would be missing in the normal pack).
+ */
+function checkMobileVariant() {
+    const used = new Set(manifestUuids("bedrock/manifest.json"));
+    for (const uuid of manifestUuids(`${MOBILE}/manifest.json`)) {
+        if (used.has(uuid)) {
+            fail(
+                `${MOBILE}/manifest.json`,
+                "uuid",
+                `${uuid} is also used by bedrock/manifest.json`,
+            );
+        }
+        used.add(uuid);
+    }
+    for (const file of globSync(`${MOBILE}/**/*`)
+        .filter((path) => statSync(path).isFile())
+        .map((path) => path.slice(MOBILE.length + 1))) {
+        if (file !== "manifest.json" && !existsSync(`bedrock/${file}`)) {
+            fail(`${MOBILE}/${file}`, "", `replaces nothing in bedrock/`);
         }
     }
 }
@@ -190,6 +232,7 @@ function forEachFile(pattern, check) {
 
 function main() {
     checkVersions();
+    checkMobileVariant();
     forEachFile("java/assets/*/models/**/*.json", checkModelFile);
     forEachFile("java/assets/*/items/**/*.json", checkItemFile);
     forEachFile("java/assets/*/sounds.json", checkSounds);

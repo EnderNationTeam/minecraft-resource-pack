@@ -12,11 +12,16 @@ Each glyph is cropped from its Java bitmap, trimmed, scaled (nearest neighbour,
 at most MAX_UPSCALE times upscaled, never larger than a cell) and centered in
 its cell.
 
+With --variant mobile the rank glyphs (endernation:font/tags/ranks/) are drawn
+MOBILE_RANK_SCALE times as large, keeping their left edge, and the atlas goes to
+bedrock-mobile/font/glyph_E2.png (pack for touch devices, see docs/STRUCTURE.md).
+
 Uses ImageMagick 7 (magick) for all image operations. Exits with status 1 and a
 message on stderr if magick is missing, a command fails or a source texture is
 missing.
 """
 
+import argparse
 import json
 import os
 import shutil
@@ -27,7 +32,10 @@ from typing import Optional
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_JSON = os.path.join(REPO_ROOT, "java/assets/minecraft/font/default.json")
-OUTPUT = os.path.join(REPO_ROOT, "bedrock/font/glyph_E2.png")
+OUTPUTS = {
+    "default": os.path.join(REPO_ROOT, "bedrock/font/glyph_E2.png"),
+    "mobile": os.path.join(REPO_ROOT, "bedrock-mobile/font/glyph_E2.png"),
+}
 JAVA_ASSETS = os.path.join(REPO_ROOT, "java/assets")
 
 GLYPH_BASE = 0xE200
@@ -38,6 +46,9 @@ IMG_SIZE = CELL * GRID
 MAX_UPSCALE = 2.0
 MIN_SCALABLE_DIMENSION = 2
 PNG_RGBA = ["-type", "TrueColorAlpha", "-define", "png:color-type=6"]
+# Rank glyphs (scoreboard and chat prefixes) are too large on phones and tablets; the mobile variant shrinks them.
+RANK_GLYPHS_PREFIX = "endernation:font/tags/ranks/"
+MOBILE_RANK_SCALE = 0.5
 
 
 class GlyphError(Exception):
@@ -131,12 +142,15 @@ def create_blank_canvas(path: str) -> None:
 
 
 def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
-                    dest: tuple[int, int], output: str) -> None:
+                    dest: tuple[int, int], output: str, scale: float = 1.0) -> None:
     cell_w, cell_h, crop_x, crop_y = crop
     dest_x, dest_y = dest
     trimmed_w, trimmed_h = get_trimmed_dimensions(src_path, crop)
-    target_w, target_h = get_target_dimensions(trimmed_w, trimmed_h)
-    offset_x = dest_x + max(0, (CELL - target_w) // 2)
+    full_w, full_h = get_target_dimensions(trimmed_w, trimmed_h)
+    target_w = max(1, round(full_w * scale))
+    target_h = max(1, round(full_h * scale))
+    # A smaller glyph keeps the left edge of the full one, so no gap opens before it.
+    offset_x = dest_x + max(0, (CELL - full_w) // 2)
     offset_y = dest_y + max(0, (CELL - target_h) // 2)
     magick(
         canvas,
@@ -157,7 +171,22 @@ def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
     )
 
 
+def parse_variant() -> str:
+    parser = argparse.ArgumentParser(description="Generate the Bedrock glyph page U+E2xx.")
+    parser.add_argument("--variant", choices=sorted(OUTPUTS), default="default",
+                        help="mobile: smaller rank glyphs for touch devices")
+    return parser.parse_args().variant
+
+
+def glyph_scale(variant: str, file_ref: str) -> float:
+    if variant == "mobile" and file_ref.startswith(RANK_GLYPHS_PREFIX):
+        return MOBILE_RANK_SCALE
+    return 1.0
+
+
 def main() -> None:
+    variant = parse_variant()
+    output = OUTPUTS[variant]
     require_magick()
     with open(FONT_JSON, encoding="utf-8") as f:
         font_data = json.load(f)
@@ -190,13 +219,15 @@ def main() -> None:
                 (cell_w, cell_h, crop_x, crop_y),
                 (dest_x, dest_y),
                 next_canvas,
+                glyph_scale(variant, info["file_ref"]),
             )
             canvas = next_canvas
             print(f"  U+E2{xx:02X} -> cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
 
-        shutil.copy2(canvas, OUTPUT)
+        os.makedirs(os.path.dirname(output), exist_ok=True)
+        shutil.copy2(canvas, output)
 
-    print(f"\nDone! Written to {OUTPUT}")
+    print(f"\nDone! Written to {output}")
 
 
 if __name__ == "__main__":

@@ -2,10 +2,14 @@
 // every definition sits under the Java item that carries its model, every (model, Java item) pair has a definition,
 // Bedrock identifiers are unique, every Bedrock icon exists in bedrock/textures/item_texture.json, and every pack
 // item model is either mapped or listed as without mapping.
-// Usage: node scripts/check-geyser-mappings.mjs
+// With --uses, it also reads plugin configs (JSON files or folders, e.g. the SwornGuns stock or the lobby storage.json):
+// every object there with "itemModel" and a Java item ("material" or "item") must be a pair of java-base-items.mjs,
+// otherwise Bedrock shows the plain Java item.
+// Usage: node scripts/check-geyser-mappings.mjs [--uses <file-or-folder>]...
 // Exits with 1 and prints file + key for every problem.
 
-import { globSync, readFileSync } from "node:fs";
+import { globSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { JAVA_BASE_ITEMS, WITHOUT_GEYSER_MAPPING } from "./java-base-items.mjs";
 
 const MAPPINGS = "geysermc/geyser_mappings.json";
@@ -87,7 +91,89 @@ function checkDefinitions(mappings, icons) {
     return mapped;
 }
 
+/** The paths after every --uses argument. */
+function usesArguments(args) {
+    const paths = [];
+    for (let i = 0; i < args.length; i++) {
+        if (args[i] !== "--uses") {
+            fail(
+                "arguments",
+                args[i],
+                "unknown argument (expected --uses <path>)",
+            );
+        } else if (i + 1 >= args.length) {
+            fail("arguments", "--uses", "path missing");
+        } else {
+            paths.push(args[++i]);
+        }
+    }
+    return paths;
+}
+
+/** The JSON files of a path: the file itself or every *.json below a folder. */
+function jsonFiles(path) {
+    if (!statSync(path, { throwIfNoEntry: false })) {
+        fail(path, "--uses", "not found");
+        return [];
+    }
+    return statSync(path).isDirectory()
+        ? globSync("**/*.json", { cwd: path })
+              .sort()
+              .map((file) => join(path, file))
+        : [path];
+}
+
+/** "DIAMOND_AXE", "diamond_axe" or "minecraft:diamond_axe" -> "minecraft:diamond_axe". */
+function javaItemId(name) {
+    const lower = name.trim().toLowerCase();
+    return lower.includes(":") ? lower : `minecraft:${lower}`;
+}
+
+/** Every (item model, Java item) pair in a JSON value, with its JSON path. */
+function* modelUses(node, path) {
+    if (Array.isArray(node)) {
+        for (const [i, child] of node.entries()) {
+            yield* modelUses(child, `${path}[${i}]`);
+        }
+        return;
+    }
+    if (node === null || typeof node !== "object") return;
+    const item = node.material ?? node.item;
+    if (typeof node.itemModel === "string" && typeof item === "string") {
+        yield { path, model: node.itemModel, javaItem: javaItemId(item) };
+    }
+    for (const [key, child] of Object.entries(node)) {
+        yield* modelUses(child, path ? `${path}.${key}` : key);
+    }
+}
+
+/** Checks the pairs used by plugin configs against JAVA_BASE_ITEMS; returns how many were checked. */
+function checkUses(paths) {
+    let count = 0;
+    for (const file of paths.flatMap(jsonFiles)) {
+        let data;
+        try {
+            data = readJson(file);
+        } catch (error) {
+            fail(file, "", `cannot parse: ${error.message}`);
+            continue;
+        }
+        for (const { path, model, javaItem } of modelUses(data, "")) {
+            count++;
+            if (!(JAVA_BASE_ITEMS[model] ?? []).includes(javaItem)) {
+                fail(
+                    file,
+                    path || "/",
+                    `"${model}" on ${javaItem} has no Geyser mapping (add ${javaItem} to it in ${BASE_ITEMS})`,
+                );
+            }
+        }
+    }
+    return count;
+}
+
 function main() {
+    const uses = usesArguments(process.argv.slice(2));
     const mappings = readJson(MAPPINGS);
     const icons = new Set(Object.keys(readJson(ITEM_TEXTURES).texture_data));
     const mapped = checkDefinitions(mappings, icons);
@@ -122,13 +208,19 @@ function main() {
             fail(BASE_ITEMS, model, "no item definition in java/assets");
     }
 
+    const usesChecked = checkUses(uses);
+
     if (errors.length > 0) {
         console.error(
             `${errors.length} problem(s):\n${errors.map((e) => `  ${e}`).join("\n")}`,
         );
         process.exitCode = 1;
     } else {
-        console.log("geyser mappings valid");
+        console.log(
+            uses.length > 0
+                ? `geyser mappings valid (${usesChecked} config pair(s) checked)`
+                : "geyser mappings valid",
+        );
     }
 }
 

@@ -1,12 +1,13 @@
 # Ordnerstruktur
 
-| Ordner      | Inhalt                                                                   |
-| ----------- | ------------------------------------------------------------------------ |
-| `java/`     | Resource-Pack für die Java Edition                                       |
-| `bedrock/`  | Resource-Pack für die Bedrock Edition                                    |
-| `geysermc/` | Item-Mappings für GeyserMC                                               |
-| `schemas/`  | JSON-Schemas für `pnpm test` und die Editor-Prüfung (`.vscode/`)         |
-| `scripts/`  | Hilfsskripte, z. B. Bedrock-Schriftzeichen aus der Java-Schrift erzeugen |
+| Ordner            | Inhalt                                                                   |
+| ----------------- | ------------------------------------------------------------------------ |
+| `java/`           | Resource-Pack für die Java Edition                                       |
+| `bedrock/`        | Resource-Pack für die Bedrock Edition                                    |
+| `bedrock-mobile/` | Touch-Fassung: Dateien, die `bedrock/` ersetzen (Manifest, Rang-Bilder)  |
+| `geysermc/`       | Item-Mappings für GeyserMC                                               |
+| `schemas/`        | JSON-Schemas für `pnpm test` und die Editor-Prüfung (`.vscode/`)         |
+| `scripts/`        | Hilfsskripte, z. B. Bedrock-Schriftzeichen aus der Java-Schrift erzeugen |
 
 ## Release
 
@@ -19,14 +20,27 @@ andere Antwort der GitHub-API (Netz, Rate-Limit, Token) bricht den Lauf ab. Zwei
 1. `pnpm check:release-tag` prüft: Tag ohne `v` = Version in `package.json` = `header.version` in
    `bedrock/manifest.json`. Weicht etwas ab, gibt es kein Release.
 2. `pnpm test` läuft wie im CI; ein Fehler stoppt das Release.
-3. `java/` wird zu `EnderNation-ResourcePack-Java.zip`, `bedrock/` zu `EnderNation-ResourcePack-Bedrock.mcpack`.
+3. `java/` wird zu `EnderNation-ResourcePack-Java.zip`, `bedrock/` zu `EnderNation-ResourcePack-Bedrock.mcpack`,
+   `bedrock/` mit den Dateien aus `bedrock-mobile/` darüber zu `EnderNation-ResourcePack-Bedrock-Mobile.mcpack`.
    Versteckte Dateien (`.DS_Store` usw.) fehlen auf jeder Ebene. Die Archive sind reproduzierbar (Namen sortiert, Zeit =
    Commit-Zeit, `zip -X`): derselbe Stand ergibt dieselben Bytes und dieselbe SHA-1.
-4. Release-Assets: beide Packs, `geyser_mappings.json` aus `geysermc/`, `SHA1SUMS.txt` (SHA-1 der drei Dateien, die
+4. Release-Assets: die drei Packs, `geyser_mappings.json` aus `geysermc/`, `SHA1SUMS.txt` (SHA-1 der vier Dateien, die
    Zeile des Java-Packs = `resource-pack-sha1`) und `SHA256SUMS.txt` (SHA-256 aller Dateien); Format je `<hex>  <datei>`.
    Der Release-Text enthält zusätzlich eine SHA-1-Tabelle.
 
-Vor dem Merge auf `main` also Version in `package.json` und `bedrock/manifest.json` (Header und Module) gleich anheben.
+Vor dem Merge auf `main` also Version in `package.json`, `bedrock/manifest.json` und `bedrock-mobile/manifest.json`
+(Header und Module) gleich anheben. Ändert sich `bedrock/` oder `bedrock-mobile/`, gleich mit anheben: Bedrock-Clients
+laden ein Pack mit bekannter UUID und Version nicht neu (`pnpm check:bedrock-version` prüft das gegen den letzten Tag).
+
+## Touch-Fassung (Bedrock)
+
+Auf Handys und Tablets sind die Rang-Bilder im Scoreboard und Chat zu groß, unter Windows nicht. Deshalb gibt es ein
+zweites Bedrock-Pack: `bedrock/` mit den Dateien aus `bedrock-mobile/` darüber. Es hat eigene UUIDs (Header und Modul)
+und dieselbe Version; heute ersetzt es nur `font/glyph_E2.png`, in dem die Rang-Glyphen (`endernation:font/tags/ranks/`)
+halb so groß sind (`MOBILE_RANK_SCALE` in `scripts/generate_glyph_e2.py`, linker Rand bleibt). Neu erzeugen nach einer
+Änderung der Java-Schrift: `pnpm generate:glyph:e2` und `pnpm generate:glyph:e2 --variant mobile`. ProxyEnderCore
+schickt Geyser-Sitzungen mit Touch-Eingabe dieses Pack statt des normalen (Geyser-API, je Sitzung); ohne ProxyEnderCore
+bekommen alle das normale Pack.
 
 Fremd-Actions mit Schreibrecht im Release (`orhun/git-cliff-action`, `softprops/action-gh-release`) stehen auf einem
 festen Commit-SHA mit der Version als Kommentar; zum Aktualisieren den SHA des neuen Tags eintragen. Die Actions von
@@ -37,16 +51,16 @@ GitHub (`actions/*`) und `pnpm/action-setup` bleiben auf der Hauptversion.
 `pnpm test` (`scripts/validate-json.mjs`) prüft jede Datei gegen ihr Schema; VS Code nutzt dieselben lokalen Schemas
 (`.vscode/settings.json`). Findet ein Muster keine Datei, schlägt die Prüfung fehl.
 
-| Schema                                     | Dateien                          |
-| ------------------------------------------ | -------------------------------- |
-| `schemas/geysermc-mappings.schema.json`    | `geysermc/**/*.json`             |
-| `schemas/java-item-definition.schema.json` | `java/assets/*/items/**/*.json`  |
-| `schemas/java-model.schema.json`           | `java/assets/*/models/**/*.json` |
-| `schemas/java-lang.schema.json`            | `java/assets/*/lang/*.json`      |
-| `schemas/java-sounds.schema.json`          | `java/assets/*/sounds.json`      |
-| `schemas/java-font.schema.json`            | `java/assets/*/font/*.json`      |
-| `schemas/java-pack-mcmeta.schema.json`     | `java/pack.mcmeta`               |
-| `schemas/bedrock-manifest.schema.json`     | `bedrock/manifest.json`          |
+| Schema                                     | Dateien                                                 |
+| ------------------------------------------ | ------------------------------------------------------- |
+| `schemas/geysermc-mappings.schema.json`    | `geysermc/**/*.json`                                    |
+| `schemas/java-item-definition.schema.json` | `java/assets/*/items/**/*.json`                         |
+| `schemas/java-model.schema.json`           | `java/assets/*/models/**/*.json`                        |
+| `schemas/java-lang.schema.json`            | `java/assets/*/lang/*.json`                             |
+| `schemas/java-sounds.schema.json`          | `java/assets/*/sounds.json`                             |
+| `schemas/java-font.schema.json`            | `java/assets/*/font/*.json`                             |
+| `schemas/java-pack-mcmeta.schema.json`     | `java/pack.mcmeta`                                      |
+| `schemas/bedrock-manifest.schema.json`     | `bedrock/manifest.json`, `bedrock-mobile/manifest.json` |
 
 Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-Dateien, `.png.mcmeta` und `.rpo`.
 
@@ -78,6 +92,12 @@ eigene Definition; die erste heißt wie das Modell, weitere `<modell>_<java-item
 `bedrock/textures/item_texture.json`). Pack-Modelle ohne Mapping stehen mit Grund in `WITHOUT_GEYSER_MAPPING`
 (`bandage`, `bullet`: setzt kein Plugin). Ändert ein Plugin ein Grundmaterial, Liste und Mapping im selben Zug
 anpassen; `pnpm check:geyser` prüft beides gegeneinander.
+
+Plugin-Configs, die Material und Modell selbst festlegen, prüft `node scripts/check-geyser-mappings.mjs --uses <pfad>`
+(mehrfach möglich; Datei oder Ordner mit `*.json`): Jedes Objekt mit `itemModel` und `material` bzw. `item` muss ein Paar
+aus `JAVA_BASE_ITEMS` sein, sonst zeigt Bedrock das nackte Java-Item. Beispiele im Monorepo: die SwornGuns-Waffen
+(`server/swornguns/src/main/resources/stock`) und die `storage.json` der Lobby (Navigator, z. B. EnderGuns =
+`iron_axe` + `enderguns:item/snipers/m98b`).
 
 ## Skripte
 
