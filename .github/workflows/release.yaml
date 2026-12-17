@@ -29,8 +29,7 @@ env:
     NOTES_HEADER: | # markdown above the changelog
         ## Installation
         Java: `EnderNation-ResourcePack-Java.zip` (Server-Resource-Pack, SHA-1 siehe Prüfsummen).
-        Bedrock: `EnderNation-ResourcePack-Bedrock.mcpack` und `geyser_mappings.json` für Geyser;
-        `EnderNation-ResourcePack-Bedrock-Mobile.mcpack` für Touch-Geräte (ProxyEnderCore tauscht es je Sitzung, Inhalt heute gleich).
+        Bedrock: `EnderNation-ResourcePack-Bedrock.mcpack` und `geyser_mappings.json` für Geyser.
     # ---------------------------------------------------------------------------
 
 permissions:
@@ -138,9 +137,6 @@ jobs:
                   }
                   pack java EnderNation-ResourcePack-Java.zip
                   pack bedrock EnderNation-ResourcePack-Bedrock.mcpack
-                  # Touch variant: bedrock/ with the files of bedrock-mobile/ on top (own UUIDs, today the same glyphs).
-                  cp -r bedrock bedrock-mobile-pack && cp -r bedrock-mobile/. bedrock-mobile-pack/
-                  pack bedrock-mobile-pack EnderNation-ResourcePack-Bedrock-Mobile.mcpack
                   cp geysermc/geyser_mappings.json out/
                   (cd out && sha1sum -- * > SHA1SUMS.txt)
 

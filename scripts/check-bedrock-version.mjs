@@ -1,6 +1,6 @@
 // Bedrock clients keep a downloaded pack by UUID and version: a pack with new content under an old version is never
-// loaded again. So if bedrock/ or bedrock-mobile/ changed since the last release tag (v*), the version in package.json
-// (= both manifests, see check-pack.mjs) must differ from that tag.
+// loaded again. So if bedrock/ changed since the last release tag (v*), the version in package.json
+// (= bedrock/manifest.json, see check-pack.mjs) must differ from that tag.
 // Needs the tags (CI: checkout with fetch-depth 0); without any tag it only prints a note.
 // Usage: node scripts/check-bedrock-version.mjs
 // Exits with 1 and prints the tag and the version on a problem.
@@ -8,7 +8,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const BEDROCK_FOLDERS = ["bedrock", "bedrock-mobile"];
+const BEDROCK_FOLDERS = ["bedrock"];
 
 function git(...args) {
     return execFileSync("git", args, {

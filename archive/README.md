@@ -18,3 +18,4 @@ Abgelegt wird immer mit Datum in `archive/<JJJJ-MM-TT>/` (Datum = Tag des Ablege
 | Datei | Was | Warum abgelegt | Herkunft-Commit | abgelegt am |
 |---|---|---|---|---|
 | `2026-12-17/bedrock-attachments-april/` | Bedrock-Waffen von Hand (April 2026): 25 Animationen, Geometrien, `_stitched`-Texturen | Ego-Sicht falsch (Waffe quer oben rechts); die Attachables `enderguns:item/…` nutzen jetzt die V1-Geometrien unter `models/entity/endernation/generated/` mit Animationen aus den Java-`display`-Werten | `7a49a87` | 2026-12-17 |
+| `2026-12-17/bedrock-mobile/` | Touch-Fassung des Bedrock-Packs (Manifest mit eigenen UUIDs, `font/glyph_E2.png`) | seit 1.0.8 byte-gleich mit `bedrock/`; alle Bedrock-Geräte bekommen dasselbe Pack, ProxyEnderCore tauscht nicht mehr (User 2026-12-17) | `44e8d04` | 2026-12-17 |

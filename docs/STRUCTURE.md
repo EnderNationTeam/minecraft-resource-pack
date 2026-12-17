@@ -1,13 +1,12 @@
 # Ordnerstruktur
 
-| Ordner            | Inhalt                                                                   |
-| ----------------- | ------------------------------------------------------------------------ |
-| `java/`           | Resource-Pack für die Java Edition                                       |
-| `bedrock/`        | Resource-Pack für die Bedrock Edition                                    |
-| `bedrock-mobile/` | Touch-Fassung: Dateien, die `bedrock/` ersetzen (Manifest, Glyphen)      |
-| `geysermc/`       | Item-Mappings für GeyserMC                                               |
-| `schemas/`        | JSON-Schemas für `pnpm test` und die Editor-Prüfung (`.vscode/`)         |
-| `scripts/`        | Hilfsskripte, z. B. Bedrock-Schriftzeichen aus der Java-Schrift erzeugen |
+| Ordner      | Inhalt                                                                   |
+| ----------- | ------------------------------------------------------------------------ |
+| `java/`     | Resource-Pack für die Java Edition                                       |
+| `bedrock/`  | Resource-Pack für die Bedrock Edition                                    |
+| `geysermc/` | Item-Mappings für GeyserMC                                               |
+| `schemas/`  | JSON-Schemas für `pnpm test` und die Editor-Prüfung (`.vscode/`)         |
+| `scripts/`  | Hilfsskripte, z. B. Bedrock-Schriftzeichen aus der Java-Schrift erzeugen |
 
 ## Release
 
@@ -20,16 +19,15 @@ andere Antwort der GitHub-API (Netz, Rate-Limit, Token) bricht den Lauf ab. Zwei
 1. `pnpm check:release-tag` prüft: Tag ohne `v` = Version in `package.json` = `header.version` in
    `bedrock/manifest.json`. Weicht etwas ab, gibt es kein Release.
 2. `pnpm test` läuft wie im CI; ein Fehler stoppt das Release.
-3. `java/` wird zu `EnderNation-ResourcePack-Java.zip`, `bedrock/` zu `EnderNation-ResourcePack-Bedrock.mcpack`,
-   `bedrock/` mit den Dateien aus `bedrock-mobile/` darüber zu `EnderNation-ResourcePack-Bedrock-Mobile.mcpack`.
+3. `java/` wird zu `EnderNation-ResourcePack-Java.zip`, `bedrock/` zu `EnderNation-ResourcePack-Bedrock.mcpack`.
    Versteckte Dateien (`.DS_Store` usw.) fehlen auf jeder Ebene. Die Archive sind reproduzierbar (Namen sortiert, Zeit =
    Commit-Zeit, `zip -X`): derselbe Stand ergibt dieselben Bytes und dieselbe SHA-1.
-4. Release-Assets: die drei Packs, `geyser_mappings.json` aus `geysermc/`, `SHA1SUMS.txt` (SHA-1 der vier Dateien, die
+4. Release-Assets: die zwei Packs, `geyser_mappings.json` aus `geysermc/`, `SHA1SUMS.txt` (SHA-1 der drei Dateien, die
    Zeile des Java-Packs = `resource-pack-sha1`) und `SHA256SUMS.txt` (SHA-256 aller Dateien); Format je `<hex>  <datei>`.
    Der Release-Text enthält zusätzlich eine SHA-1-Tabelle.
 
-Vor dem Merge auf `main` also Version in `package.json`, `bedrock/manifest.json` und `bedrock-mobile/manifest.json`
-(Header und Module) gleich anheben. Ändert sich `bedrock/` oder `bedrock-mobile/`, gleich mit anheben: Bedrock-Clients
+Vor dem Merge auf `main` also Version in `package.json` und `bedrock/manifest.json` (Header und Module) gleich anheben.
+Ändert sich `bedrock/`, gleich mit anheben: Bedrock-Clients
 laden ein Pack mit bekannter UUID und Version nicht neu (`pnpm check:bedrock-version` prüft das gegen den letzten Tag).
 
 ## Schrift auf Bedrock
@@ -38,15 +36,7 @@ Bedrock zeigt eine Glyphen-Seite mit fester Pixeldichte: je größer das Bild, d
 2560er-Seite `bedrock/font/glyph_E2.png` entsprechen etwa 2 Bildpunkte einem GUI-Pixel (`ATLAS_PX_PER_GUI_PX` in
 `scripts/generate_glyph_e2.py`). Zeichen, die in einer Textzeile stehen (Java-`height` bis 9: Rang-Bilder,
 Scoreboard-Überschriften), bekommt Bedrock deshalb so groß wie auf Java; größere Zeichen (Hotbar, Logos) werden wie
-bisher auf höchstens das Doppelte gestreckt. Neu erzeugen nach einer Änderung der Java-Schrift: `pnpm generate:glyph:e2`
-und `pnpm generate:glyph:e2 --variant mobile`.
-
-## Touch-Fassung (Bedrock)
-
-`bedrock/` mit den Dateien aus `bedrock-mobile/` darüber, eigene UUIDs (Header und Modul), dieselbe Version; ersetzt nur
-`font/glyph_E2.png`. Seit 1.0.8 sind die Glyphen dort dieselben wie im normalen Pack (Rang-Bilder auf allen Bedrock-Geräten
-klein); die Fassung bleibt nur, solange ProxyEnderCore Geyser-Sitzungen mit Touch-Eingabe noch dieses Pack schickt, und
-fällt danach weg.
+bisher auf höchstens das Doppelte gestreckt. Neu erzeugen nach einer Änderung der Java-Schrift: `pnpm generate:glyph:e2`.
 
 ## Waffen auf Bedrock
 
@@ -65,16 +55,16 @@ GitHub (`actions/*`) und `pnpm/action-setup` bleiben auf der Hauptversion.
 `pnpm test` (`scripts/validate-json.mjs`) prüft jede Datei gegen ihr Schema; VS Code nutzt dieselben lokalen Schemas
 (`.vscode/settings.json`). Findet ein Muster keine Datei, schlägt die Prüfung fehl.
 
-| Schema                                     | Dateien                                                 |
-| ------------------------------------------ | ------------------------------------------------------- |
-| `schemas/geysermc-mappings.schema.json`    | `geysermc/**/*.json`                                    |
-| `schemas/java-item-definition.schema.json` | `java/assets/*/items/**/*.json`                         |
-| `schemas/java-model.schema.json`           | `java/assets/*/models/**/*.json`                        |
-| `schemas/java-lang.schema.json`            | `java/assets/*/lang/*.json`                             |
-| `schemas/java-sounds.schema.json`          | `java/assets/*/sounds.json`                             |
-| `schemas/java-font.schema.json`            | `java/assets/*/font/*.json`                             |
-| `schemas/java-pack-mcmeta.schema.json`     | `java/pack.mcmeta`                                      |
-| `schemas/bedrock-manifest.schema.json`     | `bedrock/manifest.json`, `bedrock-mobile/manifest.json` |
+| Schema                                     | Dateien                          |
+| ------------------------------------------ | -------------------------------- |
+| `schemas/geysermc-mappings.schema.json`    | `geysermc/**/*.json`             |
+| `schemas/java-item-definition.schema.json` | `java/assets/*/items/**/*.json`  |
+| `schemas/java-model.schema.json`           | `java/assets/*/models/**/*.json` |
+| `schemas/java-lang.schema.json`            | `java/assets/*/lang/*.json`      |
+| `schemas/java-sounds.schema.json`          | `java/assets/*/sounds.json`      |
+| `schemas/java-font.schema.json`            | `java/assets/*/font/*.json`      |
+| `schemas/java-pack-mcmeta.schema.json`     | `java/pack.mcmeta`               |
+| `schemas/bedrock-manifest.schema.json`     | `bedrock/manifest.json`          |
 
 Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-Dateien, `.png.mcmeta` und `.rpo`.
 

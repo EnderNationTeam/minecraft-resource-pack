@@ -18,15 +18,11 @@ fixed pixel density (a bigger atlas means bigger glyphs), about
 ATLAS_PX_PER_GUI_PX atlas pixels per GUI pixel, so the glyph is scaled to
 Java height * ATLAS_PX_PER_GUI_PX for its source cell height.
 
-With --variant mobile the same atlas goes to bedrock-mobile/font/glyph_E2.png
-(pack for touch devices, see docs/STRUCTURE.md; it no longer differs).
-
 Uses ImageMagick 7 (magick) for all image operations. Exits with status 1 and a
 message on stderr if magick is missing, a command fails or a source texture is
 missing.
 """
 
-import argparse
 import json
 import os
 import shutil
@@ -37,10 +33,7 @@ from typing import Optional
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_JSON = os.path.join(REPO_ROOT, "java/assets/minecraft/font/default.json")
-OUTPUTS = {
-    "default": os.path.join(REPO_ROOT, "bedrock/font/glyph_E2.png"),
-    "mobile": os.path.join(REPO_ROOT, "bedrock-mobile/font/glyph_E2.png"),
-}
+OUTPUT = os.path.join(REPO_ROOT, "bedrock/font/glyph_E2.png")
 JAVA_ASSETS = os.path.join(REPO_ROOT, "java/assets")
 
 GLYPH_BASE = 0xE200
@@ -185,16 +178,8 @@ def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
     )
 
 
-def parse_variant() -> str:
-    parser = argparse.ArgumentParser(description="Generate the Bedrock glyph page U+E2xx.")
-    parser.add_argument("--variant", choices=sorted(OUTPUTS), default="default",
-                        help="mobile: atlas of the touch pack (same glyphs)")
-    return parser.parse_args().variant
-
-
 def main() -> None:
-    variant = parse_variant()
-    output = OUTPUTS[variant]
+    output = OUTPUT
     require_magick()
     with open(FONT_JSON, encoding="utf-8") as f:
         font_data = json.load(f)
