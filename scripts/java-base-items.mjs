@@ -32,9 +32,11 @@ export const JAVA_BASE_ITEMS = {
     "enderguns:item/snipers/sv98": ["minecraft:stone_axe"],
     "enderguns:item/snipers/msr": ["minecraft:golden_axe"],
     "enderguns:item/snipers/m39": ["minecraft:iron_axe"],
+    // iron_axe: LobbySystem navigator entry "enderguns" (storage.json, NavigatorItemModelStep).
     "enderguns:item/snipers/m98b": [
         "minecraft:diamond_axe",
         "minecraft:netherite_axe",
+        "minecraft:iron_axe",
     ],
     "enderguns:item/special/flamethrower": ["minecraft:stick"],
     "enderguns:item/special/rocket_launcher": ["minecraft:blaze_rod"],

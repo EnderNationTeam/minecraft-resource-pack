@@ -152,6 +152,14 @@
                 "bedrock_identifier": "enderguns:item/snipers/m39",
                 "model": "enderguns:item/snipers/m39",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "enderguns:item/snipers/m98b_iron_axe",
+                "model": "enderguns:item/snipers/m98b",
+                "type": "definition",
+                "bedrock_options": {
+                    "icon": "enderguns.item_snipers_m98b"
+                }
             }
         ],
         "minecraft:diamond_axe": [
