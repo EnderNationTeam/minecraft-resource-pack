@@ -16,7 +16,9 @@ Text-line glyphs (Java "height" up to TEXT_LINE_HEIGHT: rank images, scoreboard
 headings) get the size they have on Java instead: Bedrock shows a glyph page at a
 fixed pixel density (a bigger atlas means bigger glyphs), about
 ATLAS_PX_PER_GUI_PX atlas pixels per GUI pixel, so the glyph is scaled to
-Java height * ATLAS_PX_PER_GUI_PX for its source cell height.
+Java height * ATLAS_PX_PER_GUI_PX for its source cell height. Rank glyphs (files
+under RANK_FILE_DIR) are scaled by RANK_BEDROCK_SCALE on top of that, because at
+Java size they look too large on phones.
 
 Uses ImageMagick 7 (magick) for all image operations. Exits with status 1 and a
 message on stderr if magick is missing, a command fails or a source texture is
@@ -48,6 +50,11 @@ PNG_RGBA = ["-type", "TrueColorAlpha", "-define", "png:color-type=6"]
 TEXT_LINE_HEIGHT = 9
 # Bedrock draws a glyph page at a fixed density: a 256 px page (16 px cells) shows its glyphs as tall as text (8 GUI px).
 ATLAS_PX_PER_GUI_PX = 2
+# Rank glyphs (LuckPerms prefixes and rank logos) come from this font folder.
+RANK_FILE_DIR = "font/tags/ranks/"
+# Extra Bedrock factor for rank glyphs: at Java size they are too large on phones. Exactly 1/2 keeps the
+# 2x2-pixel rank font sharp with nearest-neighbour scaling. The Java font is not affected.
+RANK_BEDROCK_SCALE = 0.5
 
 
 class GlyphError(Exception):
@@ -112,9 +119,10 @@ def get_target_dimensions(trimmed_w: int, trimmed_h: int) -> tuple[int, int]:
     return target_w, target_h
 
 
-def get_java_sized_dimensions(trimmed_w: int, trimmed_h: int, cell_h: int, java_height: int) -> tuple[int, int]:
-    """Size of a text-line glyph on the atlas so that Bedrock shows it as large as Java does."""
-    scale = ATLAS_PX_PER_GUI_PX * java_height / cell_h
+def get_java_sized_dimensions(trimmed_w: int, trimmed_h: int, cell_h: int, java_height: int,
+                              extra_scale: float) -> tuple[int, int]:
+    """Size of a text-line glyph on the atlas: as large as on Java, times extra_scale."""
+    scale = ATLAS_PX_PER_GUI_PX * java_height / cell_h * extra_scale
     scale = min(scale, CELL / trimmed_w, CELL / trimmed_h)
     return max(1, round(trimmed_w * scale)), max(1, round(trimmed_h * scale))
 
@@ -148,13 +156,17 @@ def create_blank_canvas(path: str) -> None:
            *PNG_RGBA, path)
 
 
+def is_rank_glyph(file_ref: str) -> bool:
+    return file_ref.split(":", 1)[1].startswith(RANK_FILE_DIR)
+
+
 def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
-                    dest: tuple[int, int], output: str, java_height: int) -> None:
+                    dest: tuple[int, int], output: str, java_height: int, extra_scale: float) -> None:
     cell_w, cell_h, crop_x, crop_y = crop
     dest_x, dest_y = dest
     trimmed_w, trimmed_h = get_trimmed_dimensions(src_path, crop)
     if 0 < java_height <= TEXT_LINE_HEIGHT:
-        target_w, target_h = get_java_sized_dimensions(trimmed_w, trimmed_h, cell_h, java_height)
+        target_w, target_h = get_java_sized_dimensions(trimmed_w, trimmed_h, cell_h, java_height, extra_scale)
     else:
         target_w, target_h = get_target_dimensions(trimmed_w, trimmed_h)
     offset_x = dest_x + max(0, (CELL - target_w) // 2)
@@ -213,6 +225,7 @@ def main() -> None:
                 (dest_x, dest_y),
                 next_canvas,
                 info["height"],
+                RANK_BEDROCK_SCALE if is_rank_glyph(info["file_ref"]) else 1.0,
             )
             canvas = next_canvas
             print(f"  U+E2{xx:02X} -> cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")

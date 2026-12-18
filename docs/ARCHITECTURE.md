@@ -25,7 +25,7 @@ sind die feste Adresse für Spieler und für die Website (Download-Seite, `front
   ([MIGRATION-V1.md](MIGRATION-V1.md)).
 - **Schrift:** eigene Zeichen stehen in `java/assets/minecraft/font/default.json`; die
   Bedrock-Fassung (`bedrock/font/glyph_E2.png`) wird daraus erzeugt (`pnpm generate:glyph:e2`), Zeichen einer Textzeile
-  so groß wie auf Java.
+  so groß wie auf Java, Rang-Zeichen halb so groß.
 - **Bedrock:** `geysermc/geyser_mappings.json` ordnet je Vanilla-Item jedem Modell (`model`, gleicher Schlüssel wie
   `item_model`) ein Bedrock-Item (`bedrock_identifier`) aus `bedrock/` zu. Das Vanilla-Item muss das Grundmaterial sein,
   das das Plugin setzt (Liste: `scripts/java-base-items.mjs`, siehe [STRUCTURE.md](STRUCTURE.md#geyser-mappings)).
