@@ -34,11 +34,13 @@ laden ein Pack mit bekannter UUID und Version nicht neu (`pnpm check:bedrock-ver
 
 Bedrock zeigt eine Glyphen-Seite mit fester Pixeldichte: je größer das Bild, desto größer die Zeichen. Bei der
 2560er-Seite `bedrock/font/glyph_E2.png` entsprechen etwa 2 Bildpunkte einem GUI-Pixel (`ATLAS_PX_PER_GUI_PX` in
-`scripts/generate_glyph_e2.py`). Zeichen, die in einer Textzeile stehen (Java-`height` bis 9: Rang-Bilder,
-Scoreboard-Überschriften), bekommt Bedrock deshalb so groß wie auf Java. Ausnahme sind die Rang-Zeichen (Dateien unter
-`font/tags/ranks/`, U+E200–E212): Sie sind auf Bedrock halb so groß wie auf Java (`RANK_BEDROCK_SCALE`), weil sie in
-Java-Größe auf dem Handy zu groß wirken; der Faktor ½ hält die Pixel-Schrift scharf. Größere Zeichen (Hotbar, Logos)
-werden auf höchstens das Doppelte gestreckt. Neu erzeugen nach einer Änderung der Java-Schrift: `pnpm generate:glyph:e2`.
+`scripts/generate_glyph_e2.py`). Zeichen, die in einer Textzeile stehen (Java-`height` bis 9), bekommt Bedrock
+deshalb so groß wie auf Java, mal einem Faktor je Ordner (`BEDROCK_SCALE_BY_DIR`): Rang-Zeichen (Dateien unter
+`font/tags/ranks/`, U+E200–E212) und Scoreboard-Überschriften der Sidebar (Dateien unter `font/scoreboard/`,
+U+E22F–E232, U+E234–E23C) sind auf Bedrock halb so groß wie auf Java, weil sie in Java-Größe auf dem Handy zu groß
+wirken und die Touch-Steuerung verdecken; bei den Rang-Zeichen hält der Faktor ½ die Pixel-Schrift scharf. Größere
+Zeichen (Hotbar, Logos) werden auf höchstens das Doppelte gestreckt. Neu erzeugen nach einer Änderung der Java-Schrift:
+`pnpm generate:glyph:e2`.
 
 ## Waffen auf Bedrock
 

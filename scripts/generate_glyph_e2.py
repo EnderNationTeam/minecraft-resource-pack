@@ -16,9 +16,10 @@ Text-line glyphs (Java "height" up to TEXT_LINE_HEIGHT: rank images, scoreboard
 headings) get the size they have on Java instead: Bedrock shows a glyph page at a
 fixed pixel density (a bigger atlas means bigger glyphs), about
 ATLAS_PX_PER_GUI_PX atlas pixels per GUI pixel, so the glyph is scaled to
-Java height * ATLAS_PX_PER_GUI_PX for its source cell height. Rank glyphs (files
-under RANK_FILE_DIR) are scaled by RANK_BEDROCK_SCALE on top of that, because at
-Java size they look too large on phones.
+Java height * ATLAS_PX_PER_GUI_PX for its source cell height. Glyphs from a font
+folder in BEDROCK_SCALE_BY_DIR (rank glyphs, scoreboard headings) are scaled by
+that folder's factor on top of that, because at Java size they look too large on
+phones.
 
 Uses ImageMagick 7 (magick) for all image operations. Exits with status 1 and a
 message on stderr if magick is missing, a command fails or a source texture is
@@ -50,11 +51,14 @@ PNG_RGBA = ["-type", "TrueColorAlpha", "-define", "png:color-type=6"]
 TEXT_LINE_HEIGHT = 9
 # Bedrock draws a glyph page at a fixed density: a 256 px page (16 px cells) shows its glyphs as tall as text (8 GUI px).
 ATLAS_PX_PER_GUI_PX = 2
-# Rank glyphs (LuckPerms prefixes and rank logos) come from this font folder.
-RANK_FILE_DIR = "font/tags/ranks/"
-# Extra Bedrock factor for rank glyphs: at Java size they are too large on phones. Exactly 1/2 keeps the
-# 2x2-pixel rank font sharp with nearest-neighbour scaling. The Java font is not affected.
-RANK_BEDROCK_SCALE = 0.5
+# Extra Bedrock factor for text-line glyphs from these font folders (path after the namespace): at Java size
+# they are too large on phones. The Java font is not affected.
+BEDROCK_SCALE_BY_DIR = {
+    # LuckPerms rank prefixes and rank logos. Exactly 1/2 keeps the 2x2-pixel rank font sharp.
+    "font/tags/ranks/": 0.5,
+    # Sidebar headings of lobby, EnderGuns and EndOfLife (RANK, MUENZEN, SPIELZEIT, ...).
+    "font/scoreboard/": 0.5,
+}
 
 
 class GlyphError(Exception):
@@ -156,8 +160,13 @@ def create_blank_canvas(path: str) -> None:
            *PNG_RGBA, path)
 
 
-def is_rank_glyph(file_ref: str) -> bool:
-    return file_ref.split(":", 1)[1].startswith(RANK_FILE_DIR)
+def get_bedrock_scale(file_ref: str) -> float:
+    """Extra Bedrock factor for a glyph file: the factor of its folder in BEDROCK_SCALE_BY_DIR, else 1."""
+    path = file_ref.split(":", 1)[1]
+    for folder, scale in BEDROCK_SCALE_BY_DIR.items():
+        if path.startswith(folder):
+            return scale
+    return 1.0
 
 
 def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
@@ -225,7 +234,7 @@ def main() -> None:
                 (dest_x, dest_y),
                 next_canvas,
                 info["height"],
-                RANK_BEDROCK_SCALE if is_rank_glyph(info["file_ref"]) else 1.0,
+                get_bedrock_scale(info["file_ref"]),
             )
             canvas = next_canvas
             print(f"  U+E2{xx:02X} -> cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
