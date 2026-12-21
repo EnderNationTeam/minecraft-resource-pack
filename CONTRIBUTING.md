@@ -35,6 +35,10 @@ pnpm generate:glyph:e2   # bedrock/font/glyph_E2.png aus der Java-Schrift erzeug
 
 `pnpm test` muss vor dem Commit grün sein.
 
+`pnpm-lock.yaml` wird mit Prettier formatiert. pnpm schreibt das Lockfile bei Änderungen an den Abhängigkeiten
+(`pnpm add`, `pnpm update`, neue Version in `packageManager`) in seinem eigenen Stil neu; danach `pnpm format`
+ausführen, sonst schlägt `pnpm format:check` fehl. Ein `pnpm install` ohne Änderung lässt die Datei unverändert.
+
 ## Sprache
 
 Alle `.md`-Dateien auf Deutsch, Commit-Nachrichten auf Englisch. Texte im Pack (Sprachdateien) immer
