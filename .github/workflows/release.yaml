@@ -98,8 +98,12 @@ jobs:
         if: needs.version.outputs.release == 'true'
         runs-on: ubuntu-latest
         steps:
+            # With history and tags: check-bedrock-version.mjs (part of pnpm test) compares bedrock/ with the last release tag.
             - name: Checkout sources
               uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
 
             - name: Setup pnpm
               uses: pnpm/action-setup@v6
