@@ -78,6 +78,8 @@ export const JAVA_BASE_ITEMS = {
     "endernation:gui/cancel": ["minecraft:red_concrete"],
 
     // EnderGuns trash/TrashBins (tool and shown item are paper); Bedrock holds it as 3D attachable.
+    "enderguns:item/objects/trash_bin": ["minecraft:paper"],
+    // Former key, still on placed bins and handed out tools until the plugin has switched them.
     "endernation:trash_bin": ["minecraft:paper"],
 
     // UselessPlugin display/Item (checkpoint coin) and LobbySystem navigator/NavigatorMenu (spawn entry).

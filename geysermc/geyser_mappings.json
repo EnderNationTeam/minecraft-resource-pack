@@ -348,6 +348,11 @@
                 "bedrock_identifier": "endernation:trash_bin",
                 "model": "endernation:trash_bin",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "enderguns:item/objects/trash_bin",
+                "model": "enderguns:item/objects/trash_bin",
+                "type": "definition"
             }
         ],
         "minecraft:sunflower": [

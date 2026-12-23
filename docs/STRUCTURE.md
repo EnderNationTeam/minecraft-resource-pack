@@ -75,10 +75,10 @@ Von `bedrock/` wird nur das Manifest geprüft. Nicht geprüft: übrige Bedrock-D
 ## Items und Modelle
 
 Eigene Items liegen je Namespace (`enderguns`, `lobby`) als Definition in `items/item/…` und Modell in `models/item/…`
-mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`). Ausnahme: der Mülleimer
-in `endernation` liegt als Definition direkt in `items/trash_bin.json` (Modell `models/item/trash_bin.json`) und heißt
-daher `endernation:trash_bin` (so setzt ihn EnderGuns, Grundmaterial Papier; auf Bedrock 3D über das Attachable
-`endernation:trash_bin`, Icon `endernation.trash_bin`). `endoflife` hat keine eigenen Items, nur Texturen.
+mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (`<ns>:item/<pfad>`). Der Mülleimer heißt
+`enderguns:item/objects/trash_bin` (Grundmaterial Papier; auf Bedrock 3D über das gleichnamige Attachable, Icon
+`enderguns.item_objects_trash_bin`). Sein früherer Schlüssel `endernation:trash_bin` (`endernation/items/trash_bin.json`) zeigt
+auf dasselbe Modell und bleibt, bis EnderGuns alle aufgestellten Mülleimer und Werkzeuge umgestellt hat. `endoflife` hat keine eigenen Items, nur Texturen.
 Gemeinsame Menü-Icons liegen im Namespace `endernation` unter `gui/`: `endernation:gui/previous_page`, `next_page`, `back`,
 `close`, `info` („i“ im Kreis), `confirm` (grüner Haken), `cancel` (rotes Kreuz) (Definition `items/gui/<name>.json`, Modell
 `models/item/gui/`, Textur `textures/item/gui/`, 16×16); die Framework-Menü-API (`MenuIcon`) setzt sie. Bedrock: Mapping in

@@ -1,7 +1,7 @@
 {
     "credit": "OpenAI original cuboid model for EnderNation trash system (reworked public trash bin)",
     "textures": {
-        "0": "endernation:item/trash_bin"
+        "0": "enderguns:item/objects/trash_bin"
     },
     "display": {
         "gui": {

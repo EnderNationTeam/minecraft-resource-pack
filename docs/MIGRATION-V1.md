@@ -96,7 +96,7 @@ Raketen-Munition ist TNT (`actualAmmo`), `utilities/medikit` (goldener Apfel) un
 | `enderguns:m39`                  | `enderguns:item/snipers/m39`               |
 | `enderguns:m98b`                 | `enderguns:item/snipers/m98b`              |
 
-Unverändert: `endernation:trash_bin`. Vanilla-Items mit CustomModelData (z. B. Snowball, Wooden Axe) behalten ihre
+`endernation:trash_bin` heißt jetzt `enderguns:item/objects/trash_bin`, der alte Schlüssel geht vorerst weiter. Vanilla-Items mit CustomModelData (z. B. Snowball, Wooden Axe) behalten ihre
 Definitionen in `java/assets/minecraft/items/` für Java.
 
 Neu (V1 hatte kein Modell dafür): die Münze des UselessPlugin (Checkpoint-Spiel Coins) als `lobby:item/coin` (flaches

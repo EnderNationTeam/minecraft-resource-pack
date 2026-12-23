@@ -1,6 +1,6 @@
 {
     "model": {
         "type": "minecraft:model",
-        "model": "endernation:item/trash_bin"
+        "model": "enderguns:item/objects/trash_bin"
     }
 }

@@ -203,6 +203,9 @@
         "endernation.trash_bin": {
             "textures": "textures/endernation/icons/trash_bin"
         },
+        "enderguns.item_objects_trash_bin": {
+            "textures": "textures/endernation/icons/trash_bin"
+        },
         "endernation.gui_previous_page": {
             "textures": "textures/endernation/icons/gui_previous_page"
         },
