@@ -209,22 +209,43 @@
         "endernation.gui_previous_page": {
             "textures": "textures/endernation/icons/gui_previous_page"
         },
+        "endernation.item_gui_previous_page": {
+            "textures": "textures/endernation/icons/gui_previous_page"
+        },
         "endernation.gui_next_page": {
+            "textures": "textures/endernation/icons/gui_next_page"
+        },
+        "endernation.item_gui_next_page": {
             "textures": "textures/endernation/icons/gui_next_page"
         },
         "endernation.gui_back": {
             "textures": "textures/endernation/icons/gui_back"
         },
+        "endernation.item_gui_back": {
+            "textures": "textures/endernation/icons/gui_back"
+        },
         "endernation.gui_close": {
+            "textures": "textures/endernation/icons/gui_close"
+        },
+        "endernation.item_gui_close": {
             "textures": "textures/endernation/icons/gui_close"
         },
         "endernation.gui_info": {
             "textures": "textures/endernation/icons/gui_info"
         },
+        "endernation.item_gui_info": {
+            "textures": "textures/endernation/icons/gui_info"
+        },
         "endernation.gui_confirm": {
             "textures": "textures/endernation/icons/gui_confirm"
         },
+        "endernation.item_gui_confirm": {
+            "textures": "textures/endernation/icons/gui_confirm"
+        },
         "endernation.gui_cancel": {
+            "textures": "textures/endernation/icons/gui_cancel"
+        },
+        "endernation.item_gui_cancel": {
             "textures": "textures/endernation/icons/gui_cancel"
         },
         "lobby.item_coin": {

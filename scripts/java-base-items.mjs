@@ -69,6 +69,14 @@ export const JAVA_BASE_ITEMS = {
     ],
 
     // Framework menu icons: commons/server menu/MenuIcon.
+    "endernation:item/gui/previous_page": ["minecraft:arrow"],
+    "endernation:item/gui/next_page": ["minecraft:arrow"],
+    "endernation:item/gui/back": ["minecraft:arrow"],
+    "endernation:item/gui/close": ["minecraft:barrier"],
+    "endernation:item/gui/info": ["minecraft:book"],
+    "endernation:item/gui/confirm": ["minecraft:lime_concrete"],
+    "endernation:item/gui/cancel": ["minecraft:red_concrete"],
+    // Former keys, for plugins built before the icons moved.
     "endernation:gui/previous_page": ["minecraft:arrow"],
     "endernation:gui/next_page": ["minecraft:arrow"],
     "endernation:gui/back": ["minecraft:arrow"],

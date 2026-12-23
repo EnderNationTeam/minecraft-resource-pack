@@ -79,16 +79,16 @@ mit Textur in `textures/item/…`, gleicher Pfad, ansprechbar per `item_model` (
 `enderguns:item/objects/trash_bin` (Grundmaterial Papier; auf Bedrock 3D über das gleichnamige Attachable, Icon
 `enderguns.item_objects_trash_bin`). Sein früherer Schlüssel `endernation:trash_bin` (`endernation/items/trash_bin.json`) zeigt
 auf dasselbe Modell und bleibt, bis EnderGuns alle aufgestellten Mülleimer und Werkzeuge umgestellt hat. `endoflife` hat keine eigenen Items, nur Texturen.
-Gemeinsame Menü-Icons liegen im Namespace `endernation` unter `gui/`: `endernation:gui/previous_page`, `next_page`, `back`,
-`close`, `info` („i“ im Kreis), `confirm` (grüner Haken), `cancel` (rotes Kreuz) (Definition `items/gui/<name>.json`, Modell
-`models/item/gui/`, Textur `textures/item/gui/`, 16×16); die Framework-Menü-API (`MenuIcon`) setzt sie. Bedrock: Mapping in
+Gemeinsame Menü-Icons liegen im Namespace `endernation` unter `item/gui/`: `endernation:item/gui/previous_page`, `next_page`, `back`,
+`close`, `info` („i“ im Kreis), `confirm` (grüner Haken), `cancel` (rotes Kreuz) (Definition `items/item/gui/<name>.json`, Modell
+`models/item/gui/`, Textur `textures/item/gui/`, 16×16); die Framework-Menü-API (`MenuIcon`) setzt sie. Die früheren Schlüssel `endernation:gui/<name>` gehen weiter, bis alle Plugins umgestellt sind. Bedrock: Mapping in
 `geysermc/geyser_mappings.json` unter dem Grundmaterial aus `MenuIcon` (`arrow`, `barrier`, `book`, `lime_concrete`,
 `red_concrete`), Textur `bedrock/textures/endernation/icons/gui_<name>.png` (gleiche Datei wie Java) mit Eintrag
-`endernation.gui_<name>` in `item_texture.json`. Lobby-Items (`lobby:item/coin`, `lobby:item/navigator/spawn`) haben ihre
+`endernation.item_gui_<name>` in `item_texture.json`. Lobby-Items (`lobby:item/coin`, `lobby:item/navigator/spawn`) haben ihre
 Bedrock-Textur unter `bedrock/textures/lobby/item/` (Kopie der Java-Textur, Eintrag `lobby.item_<pfad mit _>`).
 Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`minecraft/items/`) sind dafür nicht nötig.
 Die Bedrock-Formulare des Frameworks nehmen diese Texturen als Knopf-Bilder und leiten den Pfad aus dem Modell ab
-(`lobby:item/…` → `textures/lobby/item/…`, `enderguns:item/…` → `textures/item/…`, `endernation:gui/<name>` →
+(`lobby:item/…` → `textures/lobby/item/…`, `enderguns:item/…` → `textures/item/…`, `endernation:item/gui/<name>` →
 `textures/endernation/icons/gui_<name>`): beim Verschieben dieser Ordner die Regel im Framework (`UiImages`) mitziehen.
 
 ## Geyser-Mappings

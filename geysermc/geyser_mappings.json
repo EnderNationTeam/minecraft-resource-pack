@@ -305,13 +305,28 @@
                 "type": "definition"
             },
             {
+                "bedrock_identifier": "endernation:item/gui/previous_page",
+                "model": "endernation:item/gui/previous_page",
+                "type": "definition"
+            },
+            {
                 "bedrock_identifier": "endernation:gui/next_page",
                 "model": "endernation:gui/next_page",
                 "type": "definition"
             },
             {
+                "bedrock_identifier": "endernation:item/gui/next_page",
+                "model": "endernation:item/gui/next_page",
+                "type": "definition"
+            },
+            {
                 "bedrock_identifier": "endernation:gui/back",
                 "model": "endernation:gui/back",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "endernation:item/gui/back",
+                "model": "endernation:item/gui/back",
                 "type": "definition"
             }
         ],
@@ -320,12 +335,22 @@
                 "bedrock_identifier": "endernation:gui/close",
                 "model": "endernation:gui/close",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "endernation:item/gui/close",
+                "model": "endernation:item/gui/close",
+                "type": "definition"
             }
         ],
         "minecraft:book": [
             {
                 "bedrock_identifier": "endernation:gui/info",
                 "model": "endernation:gui/info",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "endernation:item/gui/info",
+                "model": "endernation:item/gui/info",
                 "type": "definition"
             }
         ],
@@ -334,12 +359,22 @@
                 "bedrock_identifier": "endernation:gui/confirm",
                 "model": "endernation:gui/confirm",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "endernation:item/gui/confirm",
+                "model": "endernation:item/gui/confirm",
+                "type": "definition"
             }
         ],
         "minecraft:red_concrete": [
             {
                 "bedrock_identifier": "endernation:gui/cancel",
                 "model": "endernation:gui/cancel",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "endernation:item/gui/cancel",
+                "model": "endernation:item/gui/cancel",
                 "type": "definition"
             }
         ],
