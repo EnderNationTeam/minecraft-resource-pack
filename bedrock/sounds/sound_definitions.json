@@ -41,6 +41,10 @@
             "category": "player",
             "sounds": ["sounds/enderguns/utilities/flashbang"]
         },
+        "enderguns:utilities.throw": {
+            "category": "player",
+            "sounds": ["sounds/enderguns/utilities/throw"]
+        },
         "enderguns:pistols.deserteagle": {
             "category": "player",
             "sounds": ["sounds/enderguns/pistols/deserteagle"]

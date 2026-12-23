@@ -7,6 +7,14 @@
             }
         ]
     },
+    "utilities.throw": {
+        "sounds": [
+            {
+                "name": "enderguns:utilities/throw",
+                "volume": 0.5
+            }
+        ]
+    },
     "pistols.deserteagle": {
         "sounds": [
             {
