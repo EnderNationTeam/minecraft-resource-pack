@@ -39,8 +39,13 @@ deshalb so groß wie auf Java, mal einem Faktor je Ordner (`BEDROCK_SCALE_BY_DIR
 `font/tags/ranks/`, U+E200–E212) und Scoreboard-Überschriften der Sidebar (Dateien unter `font/scoreboard/`,
 U+E22F–E232, U+E234–E23C) sind auf Bedrock halb so groß wie auf Java, weil sie in Java-Größe auf dem Handy zu groß
 wirken und die Touch-Steuerung verdecken; bei den Rang-Zeichen hält der Faktor ½ die Pixel-Schrift scharf. Größere
-Zeichen (Hotbar, Logos) werden auf höchstens das Doppelte gestreckt. Neu erzeugen nach einer Änderung der Java-Schrift:
+Zeichen (Hotbar, Logos) werden auf höchstens das Doppelte gestreckt. Abgeschnitten wird nur der durchsichtige Rand; der
+farbige Rand eines Schildes bleibt. Die Blendgranate (U+E233) füllt auf Java den Bildschirm und bleibt auf Bedrock leer. Neu erzeugen nach einer Änderung der Java-Schrift:
 `pnpm generate:glyph:e2`.
+
+Schilder für private Nachrichten liegen in `font/tags/messages/signs.png` (Höhe 7 wie die Rang-Zeichen, 2 Bildpunkte je
+Schriftpunkt, der Umschlag ist feiner mit 1 Bildpunkt): U+E241 „Umschlag MSG“, U+E242 „CHAT“, U+E243 „WEB“. Auf Bedrock
+sind sie so groß wie auf Java, weil der feine Umschlag in halber Größe zerfällt.
 
 ## Waffen auf Bedrock
 
@@ -94,6 +99,10 @@ Plugins setzen das Modell per `item_model`; Definitionen für Vanilla-Items (`mi
 Die Bedrock-Formulare des Frameworks nehmen diese Texturen als Knopf-Bilder und leiten den Pfad aus dem Modell ab
 (`lobby:item/…` → `textures/lobby/item/…`, `enderguns:item/…` → `textures/item/…`, `endernation:item/gui/<name>` →
 `textures/endernation/icons/gui_<name>`): beim Verschieben dieser Ordner die Regel im Framework (`UiImages`) mitziehen.
+
+Der Hexentrank `enderguns:item/utilities/witch_potion` (Grundmaterial Erfahrungsflasche) ist auf Java animiert (12 Bilder,
+aufsteigende Blasen); Bedrock zeigt das erste Bild, weil Item-Icons dort nicht animiert sind. Das allgemeine Bild der
+Erfahrungsflasche unter `minecraft/` bleibt für die anderen Server.
 
 ## Geyser-Mappings
 

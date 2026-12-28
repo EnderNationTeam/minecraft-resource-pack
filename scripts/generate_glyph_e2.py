@@ -47,10 +47,14 @@ IMG_SIZE = CELL * GRID
 MAX_UPSCALE = 2.0
 MIN_SCALABLE_DIMENSION = 2
 PNG_RGBA = ["-type", "TrueColorAlpha", "-define", "png:color-type=6"]
+# Removes only transparent edges: without the border, -trim would also cut off the colored margin of a sign.
+TRIM_TRANSPARENT = ["-bordercolor", "none", "-border", "1", "-trim", "+repage"]
 # Glyphs up to this Java height sit in a text line (scoreboard, chat, name tags) and get their Java size.
 TEXT_LINE_HEIGHT = 9
 # Bedrock draws a glyph page at a fixed density: a 256 px page (16 px cells) shows its glyphs as tall as text (8 GUI px).
 ATLAS_PX_PER_GUI_PX = 2
+# The flashbang fills the whole screen on Java; a Bedrock cell could only show a white square, so it stays empty.
+WITHOUT_BEDROCK_GLYPH = {0xE233}
 # Extra Bedrock factor for text-line glyphs from these font folders (path after the namespace): at Java size
 # they are too large on phones. The Java font is not affected.
 BEDROCK_SCALE_BY_DIR = {
@@ -103,8 +107,7 @@ def get_trimmed_dimensions(src_path: str, crop: tuple[int, int, int, int]) -> tu
         src_path,
         "-crop", f"{cell_w}x{cell_h}+{crop_x}+{crop_y}",
         "+repage",
-        "-trim",
-        "+repage",
+        *TRIM_TRANSPARENT,
         "-format", "%wx%h",
         "info:",
     ))
@@ -143,7 +146,7 @@ def collect_e2_glyphs(font_data: dict) -> dict[int, dict]:
         for row_idx, row_str in enumerate(chars):
             for col_idx, ch in enumerate(row_str):
                 code = ord(ch)
-                if GLYPH_BASE <= code < GLYPH_BASE + GLYPH_COUNT:
+                if GLYPH_BASE <= code < GLYPH_BASE + GLYPH_COUNT and code not in WITHOUT_BEDROCK_GLYPH:
                     glyphs[code - GLYPH_BASE] = {
                         "file_ref":   file_ref,
                         "img_row":    row_idx,
@@ -186,7 +189,7 @@ def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
             src_path,
             "-crop", f"{cell_w}x{cell_h}+{crop_x}+{crop_y}",
             "+repage",
-            "-trim", "+repage",
+            *TRIM_TRANSPARENT,
             "-filter", "Point",
             "-resize", f"{target_w}x{target_h}!",
             "-background", "none",
