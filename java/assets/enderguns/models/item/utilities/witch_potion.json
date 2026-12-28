@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "enderguns:item/utilities/witch_potion",
+        "particle": "enderguns:item/utilities/witch_potion"
+    }
+}

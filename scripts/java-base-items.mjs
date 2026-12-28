@@ -65,6 +65,7 @@ export const JAVA_BASE_ITEMS = {
     "enderguns:item/utilities/smoke_grenade": ["minecraft:ghast_tear"],
     "enderguns:item/utilities/flashbang": ["minecraft:glowstone_dust"],
     "enderguns:item/utilities/molotov": ["minecraft:magma_cream"],
+    "enderguns:item/utilities/witch_potion": ["minecraft:experience_bottle"],
     "enderguns:item/utilities/medikit": ["minecraft:golden_apple"],
     "enderguns:item/utilities/advanced_medikit": [
         "minecraft:enchanted_golden_apple",

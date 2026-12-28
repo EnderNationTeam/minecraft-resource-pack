@@ -289,6 +289,13 @@
                 "type": "definition"
             }
         ],
+        "minecraft:experience_bottle": [
+            {
+                "bedrock_identifier": "enderguns:item/utilities/witch_potion",
+                "model": "enderguns:item/utilities/witch_potion",
+                "type": "definition"
+            }
+        ],
         "minecraft:golden_apple": [
             {
                 "bedrock_identifier": "enderguns:item/utilities/medikit",

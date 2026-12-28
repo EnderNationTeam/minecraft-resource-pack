@@ -62,6 +62,9 @@
         "enderguns.item_special_flamethrower": {
             "textures": "textures/item/special/flamethrower"
         },
+        "enderguns.item_utilities_witch_potion": {
+            "textures": "textures/item/utilities/witch_potion"
+        },
         "enderguns.item_utilities_smoke_grenade": {
             "textures": "textures/item/utilities/smoke_grenade"
         },
