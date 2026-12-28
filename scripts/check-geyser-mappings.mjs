@@ -3,7 +3,7 @@
 // Bedrock identifiers are unique, every Bedrock icon exists in bedrock/textures/item_texture.json, and every pack
 // item model is either mapped or listed as without mapping.
 // With --uses, it also reads plugin configs (JSON files or folders, e.g. the SwornGuns stock or the lobby storage.json):
-// every object there with "itemModel" and a Java item ("material" or "item") must be a pair of java-base-items.mjs,
+// every object there with "itemModel" or "model" and a Java item ("material" or "item") must be a pair of java-base-items.mjs,
 // otherwise Bedrock shows the plain Java item.
 // Usage: node scripts/check-geyser-mappings.mjs [--uses <file-or-folder>]...
 // Exits with 1 and prints file + key for every problem.
@@ -139,8 +139,9 @@ function* modelUses(node, path) {
     }
     if (node === null || typeof node !== "object") return;
     const item = node.material ?? node.item;
-    if (typeof node.itemModel === "string" && typeof item === "string") {
-        yield { path, model: node.itemModel, javaItem: javaItemId(item) };
+    const model = node.itemModel ?? node.model;
+    if (typeof model === "string" && typeof item === "string") {
+        yield { path, model, javaItem: javaItemId(item) };
     }
     for (const [key, child] of Object.entries(node)) {
         yield* modelUses(child, path ? `${path}.${key}` : key);
