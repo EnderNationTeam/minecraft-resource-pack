@@ -234,6 +234,11 @@
                 "bedrock_options": {
                     "icon": "enderguns.item_utilities_grenade"
                 }
+            },
+            {
+                "bedrock_identifier": "enderguns:item/utilities/smoke_grenade",
+                "model": "enderguns:item/utilities/smoke_grenade",
+                "type": "definition"
             }
         ],
         "minecraft:tnt": [

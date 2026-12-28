@@ -1,0 +1,118 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.endernation.molotov.firstperson_righthand": {
+            "loop": true,
+            "bones": {
+                "anchor": {
+                    "rotation": [90, 60, -40],
+                    "position": [4, 10, 4],
+                    "scale": 1.5
+                },
+                "display_x": {
+                    "rotation": [0, 0, 0],
+                    "position": [-1.13, 3.2, -1.13],
+                    "scale": [0.54, 0.54, 0.54]
+                },
+                "display_y": {
+                    "rotation": [0, 90, 0]
+                },
+                "display_z": {
+                    "rotation": [0, 0, 25]
+                }
+            }
+        },
+        "animation.endernation.molotov.firstperson_lefthand": {
+            "loop": true,
+            "bones": {
+                "anchor": {
+                    "rotation": [90, 60, -40],
+                    "position": [4, 10, 4],
+                    "scale": 1.5
+                },
+                "display_x": {
+                    "rotation": [0, 0, 0],
+                    "position": [1.13, 3.2, -1.13],
+                    "scale": [0.54, 0.54, 0.54]
+                },
+                "display_y": {
+                    "rotation": [0, -90, 0]
+                },
+                "display_z": {
+                    "rotation": [0, 0, -25]
+                }
+            }
+        },
+        "animation.endernation.molotov.thirdperson_righthand": {
+            "loop": true,
+            "bones": {
+                "anchor": {
+                    "rotation": [90, 0, 0],
+                    "position": [0, 13, -3],
+                    "scale": 1
+                },
+                "display_x": {
+                    "rotation": [0, 0, 0],
+                    "position": [0, 3, 1],
+                    "scale": [0.44, 0.44, 0.44]
+                },
+                "display_y": {
+                    "rotation": [0, 0, 0]
+                },
+                "display_z": {
+                    "rotation": [0, 0, 0]
+                }
+            }
+        },
+        "animation.endernation.molotov.thirdperson_lefthand": {
+            "loop": true,
+            "bones": {
+                "anchor": {
+                    "rotation": [90, 0, 0],
+                    "position": [0, 13, -3],
+                    "scale": 1
+                },
+                "display_x": {
+                    "rotation": [0, 0, 0],
+                    "position": [0, 3, 1],
+                    "scale": [0.44, 0.44, 0.44]
+                },
+                "display_y": {
+                    "rotation": [0, 0, 0]
+                },
+                "display_z": {
+                    "rotation": [0, 0, 0]
+                }
+            }
+        },
+        "animation.endernation.molotov.head": {
+            "loop": true,
+            "bones": {
+                "anchor": {
+                    "rotation": [0, 0, 0],
+                    "position": [0, 19.9, 0],
+                    "scale": 1
+                },
+                "display_x": {
+                    "rotation": [0, 0, 0],
+                    "position": [-0.0, 8.125, 4.375],
+                    "scale": [0.625, 0.625, 0.625]
+                },
+                "display_y": {
+                    "rotation": [0, -180, 0]
+                },
+                "display_z": {
+                    "rotation": [0, 0, 0]
+                }
+            }
+        },
+        "animation.endernation.molotov.hide_head": {
+            "loop": true,
+            "bones": {
+                "anchor": {
+                    "scale": 0
+                }
+            }
+        }
+    }
+}

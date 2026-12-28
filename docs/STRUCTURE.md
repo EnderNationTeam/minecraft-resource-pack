@@ -50,6 +50,10 @@ Konverter java2bedrock) und die Animationen `animations/endernation/<name>.anima
 `display`-Werte des Java-Modells (`firstperson_righthand` usw.) umgerechnet; ändert sich `display` im Java-Modell, die
 Animation mit anpassen.
 
+Flache Items zeigt Bedrock ohne Attachable; das passt nur bei Texturen mit 16×16, größere wären in der Hand zu groß. Der
+Molotow (32×32) hat deshalb ein Attachable: Geometrie aus den Pixeln der Textur, Animation aus dem Java-Modell. Ändert sich
+sein Bild oder `display`, beides mit `scripts/generate_flat_attachable.py` neu erzeugen.
+
 Fremd-Actions mit Schreibrecht im Release (`orhun/git-cliff-action`, `softprops/action-gh-release`) stehen auf einem
 festen Commit-SHA mit der Version als Kommentar; zum Aktualisieren den SHA des neuen Tags eintragen. Die Actions von
 GitHub (`actions/*`) und `pnpm/action-setup` bleiben auf der Hauptversion.
@@ -97,7 +101,8 @@ Die Bedrock-Formulare des Frameworks nehmen diese Texturen als Knopf-Bilder und 
 Jede Definition steht daher unter dem Java-Item, das das Plugin setzt (Schlüssel unter `items`). Quelle der Wahrheit ist
 `scripts/java-base-items.mjs` (`JAVA_BASE_ITEMS`: Modell → Java-Items, mit Herkunft im Plugin, z. B. EnderGuns
 `UsedMaterial`, SwornGuns-Waffen, Framework `MenuIcon`). Trägt ein Modell mehrere Grundmaterialien (z. B.
-Raketen-Munition: `ghast_tear` im Shop, `tnt` gekauft; Rauchgranate `ghast_tear` mit Granaten-Modell), bekommt jedes eine
+Raketen-Munition: `ghast_tear` im Shop, `tnt` gekauft; ältere Rauchgranaten `ghast_tear` mit Granaten-Modell, neue mit
+`enderguns:item/utilities/smoke_grenade`), bekommt jedes eine
 eigene Definition; die erste heißt wie das Modell, weitere `<modell>_<java-item>` mit `bedrock_options.icon` des Modells
 (Bedrock-Kennungen müssen eindeutig sein). Das Icon ist sonst die Kennung mit `:` → `.` und `/` → `_` (Eintrag in
 `bedrock/textures/item_texture.json`). Pack-Modelle ohne Mapping stehen mit Grund in `WITHOUT_GEYSER_MAPPING`
@@ -105,19 +110,20 @@ eigene Definition; die erste heißt wie das Modell, weitere `<modell>_<java-item
 anpassen; `pnpm check:geyser` prüft beides gegeneinander.
 
 Plugin-Configs, die Material und Modell selbst festlegen, prüft `node scripts/check-geyser-mappings.mjs --uses <pfad>`
-(mehrfach möglich; Datei oder Ordner mit `*.json`): Jedes Objekt mit `itemModel` und `material` bzw. `item` muss ein Paar
+(mehrfach möglich; Datei oder Ordner mit `*.json`): Jedes Objekt mit `itemModel` oder `model` und `material` bzw. `item` muss ein Paar
 aus `JAVA_BASE_ITEMS` sein, sonst zeigt Bedrock das nackte Java-Item. Beispiele im Monorepo: die SwornGuns-Waffen
 (`server/swornguns/src/main/resources/stock`) und die `storage.json` der Lobby (Navigator, z. B. EnderGuns =
 `iron_axe` + `enderguns:item/snipers/m98b`).
 
 ## Skripte
 
-| Skript                              | Aufruf                                     | Zweck                                                                                                                                                                            |
-| ----------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/validate-json.mjs`         | `pnpm test`                                | JSON-Prüfung (siehe oben), Exit 1 mit Datei und Fehlerstelle                                                                                                                     |
-| `scripts/check-pack.mjs`            | `pnpm check:pack` (Teil von `pnpm test`)   | Versionsgleichheit `package.json`/`bedrock/manifest.json`, Verweise auf Texturen/Modelle/Sounds, Glyph-Escapes                                                                   |
-| `scripts/check-geyser-mappings.mjs` | `pnpm check:geyser` (Teil von `pnpm test`) | Geyser-Mappings gegen `scripts/java-base-items.mjs`: richtiges Grundmaterial, jedes Paar vorhanden, eindeutige Kennungen, Icon in `item_texture.json`, jedes Pack-Modell erfasst |
-| `scripts/generate_glyph_e2.py`      | `pnpm generate:glyph:e2`                   | `bedrock/font/glyph_E2.png` (Zeichen U+E2xx) aus den Bitmap-Zeichen in `java/assets/minecraft/font/default.json`; braucht Python 3 und ImageMagick (`magick`)                    |
+| Skript                                | Aufruf                                                                                   | Zweck                                                                                                                                                                            |
+| ------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/validate-json.mjs`           | `pnpm test`                                                                              | JSON-Prüfung (siehe oben), Exit 1 mit Datei und Fehlerstelle                                                                                                                     |
+| `scripts/check-pack.mjs`              | `pnpm check:pack` (Teil von `pnpm test`)                                                 | Versionsgleichheit `package.json`/`bedrock/manifest.json`, Verweise auf Texturen/Modelle/Sounds, Glyph-Escapes                                                                   |
+| `scripts/check-geyser-mappings.mjs`   | `pnpm check:geyser` (Teil von `pnpm test`)                                               | Geyser-Mappings gegen `scripts/java-base-items.mjs`: richtiges Grundmaterial, jedes Paar vorhanden, eindeutige Kennungen, Icon in `item_texture.json`, jedes Pack-Modell erfasst |
+| `scripts/generate_glyph_e2.py`        | `pnpm generate:glyph:e2`                                                                 | `bedrock/font/glyph_E2.png` (Zeichen U+E2xx) aus den Bitmap-Zeichen in `java/assets/minecraft/font/default.json`; braucht Python 3 und ImageMagick (`magick`)                    |
+| `scripts/generate_flat_attachable.py` | `python3 scripts/generate_flat_attachable.py item/utilities/molotov`, dann `pnpm format` | Bedrock-Attachable, Geometrie und Animation eines flachen Items mit einer Textur größer als 16×16; braucht Python 3 und Pillow                                                   |
 
 ## `.rpo`-Dateien
 

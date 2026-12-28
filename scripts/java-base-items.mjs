@@ -56,11 +56,13 @@ export const JAVA_BASE_ITEMS = {
         "minecraft:nether_wart",
     ],
 
-    // EnderGuns shop/UsedMaterial = SwornGuns stock/projectile; the smoke grenade (ghast_tear) shows the grenade.
+    // EnderGuns shop/UsedMaterial = SwornGuns stock/projectile. Smoke grenades that still carry the grenade model
+    // (ghast_tear) keep their definition until SwornGuns has moved them to smoke_grenade.
     "enderguns:item/utilities/grenade": [
         "minecraft:slime_ball",
         "minecraft:ghast_tear",
     ],
+    "enderguns:item/utilities/smoke_grenade": ["minecraft:ghast_tear"],
     "enderguns:item/utilities/flashbang": ["minecraft:glowstone_dust"],
     "enderguns:item/utilities/molotov": ["minecraft:magma_cream"],
     "enderguns:item/utilities/medikit": ["minecraft:golden_apple"],
