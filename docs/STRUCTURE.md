@@ -34,18 +34,20 @@ laden ein Pack mit bekannter UUID und Version nicht neu (`pnpm check:bedrock-ver
 
 Bedrock zeigt eine Glyphen-Seite mit fester Pixeldichte: je größer das Bild, desto größer die Zeichen. Bei der
 2560er-Seite `bedrock/font/glyph_E2.png` entsprechen etwa 2 Bildpunkte einem GUI-Pixel (`ATLAS_PX_PER_GUI_PX` in
-`scripts/generate_glyph_e2.py`). Zeichen, die in einer Textzeile stehen (Java-`height` bis 9), bekommt Bedrock
-deshalb so groß wie auf Java, mal einem Faktor je Ordner (`BEDROCK_SCALE_BY_DIR`): Rang-Zeichen (Dateien unter
+`scripts/generate_glyph_e2.py`). Zeichen, die in einer Textzeile stehen (Java-`height` bis 9), bekommt Bedrock deshalb
+so groß wie auf Java, mal einem Faktor je Ordner (`BEDROCK_SCALE_BY_DIR`): Rang-Zeichen (Dateien unter
 `font/tags/ranks/`, U+E200–E212) und Scoreboard-Überschriften der Sidebar (Dateien unter `font/scoreboard/`,
 U+E22F–E232, U+E234–E23C) sind auf Bedrock halb so groß wie auf Java, weil sie in Java-Größe auf dem Handy zu groß
-wirken und die Touch-Steuerung verdecken; bei den Rang-Zeichen hält der Faktor ½ die Pixel-Schrift scharf. Größere
-Zeichen (Hotbar, Logos) werden auf höchstens das Doppelte gestreckt. Abgeschnitten wird nur der durchsichtige Rand; der
-farbige Rand eines Schildes bleibt. Die Blendgranate (U+E233) füllt auf Java den Bildschirm und bleibt auf Bedrock leer. Neu erzeugen nach einer Änderung der Java-Schrift:
-`pnpm generate:glyph:e2`.
+wirken und die Touch-Steuerung verdecken. Ebenso die Schilder unter `font/tags/messages/`. Bei Rang-Zeichen und
+Schildern hält der Faktor ½ die Pixel-Schrift scharf. Größere Zeichen (Hotbar, Logos) werden auf höchstens das
+Doppelte gestreckt. Abgeschnitten wird nur der durchsichtige Rand; der farbige Rand eines Schildes bleibt. Die
+Blendgranate (U+E233) füllt auf Java den Bildschirm und bleibt auf Bedrock leer. Neu erzeugen nach einer Änderung der
+Java-Schrift: `pnpm generate:glyph:e2`.
 
 Schilder für private Nachrichten liegen in `font/tags/messages/signs.png` (Höhe 7 wie die Rang-Zeichen, 2 Bildpunkte je
-Schriftpunkt, der Umschlag ist feiner mit 1 Bildpunkt): U+E241 „Umschlag MSG“, U+E242 „CHAT“, U+E243 „WEB“. Auf Bedrock
-sind sie so groß wie auf Java, weil der feine Umschlag in halber Größe zerfällt.
+Schriftpunkt, der Umschlag ist feiner mit 1 Bildpunkt): U+E241 „Umschlag MSG“, U+E242 „CHAT“, U+E243 „WEB“. Bedrock
+nimmt nur jeden zweiten Bildpunkt; der Umschlag ist so gezeichnet, dass auch dann einer zu sehen ist (bei Änderungen beide
+Fassungen ansehen).
 
 ## Waffen auf Bedrock
 

@@ -17,9 +17,9 @@ headings) get the size they have on Java instead: Bedrock shows a glyph page at 
 fixed pixel density (a bigger atlas means bigger glyphs), about
 ATLAS_PX_PER_GUI_PX atlas pixels per GUI pixel, so the glyph is scaled to
 Java height * ATLAS_PX_PER_GUI_PX for its source cell height. Glyphs from a font
-folder in BEDROCK_SCALE_BY_DIR (rank glyphs, scoreboard headings) are scaled by
-that folder's factor on top of that, because at Java size they look too large on
-phones.
+folder in BEDROCK_SCALE_BY_DIR (rank glyphs, message signs, scoreboard headings)
+are scaled by that folder's factor on top of that, because at Java size they look
+too large on phones.
 
 Uses ImageMagick 7 (magick) for all image operations. Exits with status 1 and a
 message on stderr if magick is missing, a command fails or a source texture is
@@ -60,6 +60,8 @@ WITHOUT_BEDROCK_GLYPH = {0xE233}
 BEDROCK_SCALE_BY_DIR = {
     # LuckPerms rank prefixes and rank logos. Exactly 1/2 keeps the 2x2-pixel rank font sharp.
     "font/tags/ranks/": 0.5,
+    # Signs of private messages. The envelope is drawn so that every second pixel still shows one.
+    "font/tags/messages/": 0.5,
     # Sidebar headings of lobby, EnderGuns and EndOfLife (RANK, MUENZEN, SPIELZEIT, ...).
     "font/scoreboard/": 0.5,
 }
