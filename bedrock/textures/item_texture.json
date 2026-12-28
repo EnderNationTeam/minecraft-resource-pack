@@ -259,6 +259,42 @@
         },
         "lobby.item_navigator_spawn": {
             "textures": "textures/lobby/item/navigator/spawn"
+        },
+        "enderguns.item_armor_iron_helmet": {
+            "textures": "textures/item/armor/iron_helmet"
+        },
+        "enderguns.item_armor_iron_chestplate": {
+            "textures": "textures/item/armor/iron_chestplate"
+        },
+        "enderguns.item_armor_iron_leggings": {
+            "textures": "textures/item/armor/iron_leggings"
+        },
+        "enderguns.item_armor_iron_boots": {
+            "textures": "textures/item/armor/iron_boots"
+        },
+        "enderguns.item_armor_diamond_helmet": {
+            "textures": "textures/item/armor/diamond_helmet"
+        },
+        "enderguns.item_armor_diamond_chestplate": {
+            "textures": "textures/item/armor/diamond_chestplate"
+        },
+        "enderguns.item_armor_diamond_leggings": {
+            "textures": "textures/item/armor/diamond_leggings"
+        },
+        "enderguns.item_armor_diamond_boots": {
+            "textures": "textures/item/armor/diamond_boots"
+        },
+        "enderguns.item_armor_netherite_helmet": {
+            "textures": "textures/item/armor/netherite_helmet"
+        },
+        "enderguns.item_armor_netherite_chestplate": {
+            "textures": "textures/item/armor/netherite_chestplate"
+        },
+        "enderguns.item_armor_netherite_leggings": {
+            "textures": "textures/item/armor/netherite_leggings"
+        },
+        "enderguns.item_armor_netherite_boots": {
+            "textures": "textures/item/armor/netherite_boots"
         }
     }
 }

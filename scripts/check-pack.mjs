@@ -102,6 +102,24 @@ function checkItemFile(file) {
     }
 }
 
+/** Equipment assets: every worn layer has its texture under textures/entity/equipment/<layer>/. */
+function checkEquipment(file) {
+    for (const [layer, entries] of Object.entries(
+        readJson(file).layers ?? {},
+    )) {
+        for (const [i, entry] of entries.entries()) {
+            const [namespace, path] = splitId(entry.texture);
+            checkResource(
+                file,
+                `layers.${layer}[${i}].texture`,
+                `${namespace}:entity/equipment/${layer}/${path}`,
+                "textures",
+                ".png",
+            );
+        }
+    }
+}
+
 function checkSounds(file) {
     for (const [event, entry] of Object.entries(readJson(file))) {
         for (const [i, sound] of (entry.sounds ?? []).entries()) {
@@ -196,6 +214,7 @@ function main() {
     checkVersions();
     forEachFile("java/assets/*/models/**/*.json", checkModelFile);
     forEachFile("java/assets/*/items/**/*.json", checkItemFile);
+    forEachFile("java/assets/*/equipment/**/*.json", checkEquipment);
     forEachFile("java/assets/*/sounds.json", checkSounds);
     forEachFile("java/assets/*/font/*.json", checkFont);
     forEachFile("bedrock/textures/item_texture.json", checkBedrockTextures);

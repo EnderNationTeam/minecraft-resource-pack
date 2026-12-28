@@ -20,6 +20,8 @@ sind die feste Adresse für Spieler und für die Website (Download-Seite, `front
 
 - **Items:** Plugins setzen auf einem Item die Komponente `item_model` (`<namespace>:item/<pfad>`). Das Pack liefert
   dazu Definition, Modell und Textur unter demselben Pfad; Vanilla-Items werden nicht überschrieben.
+- **Getragene Rüstung:** EnderGuns setzt zusätzlich `equippable` mit dem Equipment-Asset `enderguns:<stufe>`
+  ([STRUCTURE.md](STRUCTURE.md#eigene-rüstung)).
 - **Namespaces:** einer je Spielmodus bzw. Bereich (`enderguns`, `lobby`, `endoflife`, `endernation` für Netzwerkweites
   wie den Mülleimer). Ein Schlüssel ändert sich nur zusammen mit den Plugins, die ihn setzen
   ([MIGRATION-V1.md](MIGRATION-V1.md)).

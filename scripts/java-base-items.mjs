@@ -71,6 +71,23 @@ export const JAVA_BASE_ITEMS = {
         "minecraft:enchanted_golden_apple",
     ],
 
+    // EnderGuns shop/OwnArmor: own armor of the higher tiers, worn via equipment asset (Java) and attachable
+    // (Bedrock). Without a definition Bedrock shows the plain armor of the tier.
+    "enderguns:item/armor/iron_helmet": ["minecraft:iron_helmet"],
+    "enderguns:item/armor/iron_chestplate": ["minecraft:iron_chestplate"],
+    "enderguns:item/armor/iron_leggings": ["minecraft:iron_leggings"],
+    "enderguns:item/armor/iron_boots": ["minecraft:iron_boots"],
+    "enderguns:item/armor/diamond_helmet": ["minecraft:diamond_helmet"],
+    "enderguns:item/armor/diamond_chestplate": ["minecraft:diamond_chestplate"],
+    "enderguns:item/armor/diamond_leggings": ["minecraft:diamond_leggings"],
+    "enderguns:item/armor/diamond_boots": ["minecraft:diamond_boots"],
+    "enderguns:item/armor/netherite_helmet": ["minecraft:netherite_helmet"],
+    "enderguns:item/armor/netherite_chestplate": [
+        "minecraft:netherite_chestplate",
+    ],
+    "enderguns:item/armor/netherite_leggings": ["minecraft:netherite_leggings"],
+    "enderguns:item/armor/netherite_boots": ["minecraft:netherite_boots"],
+
     // Framework menu icons: commons/server menu/MenuIcon.
     "endernation:item/gui/previous_page": ["minecraft:arrow"],
     "endernation:item/gui/next_page": ["minecraft:arrow"],

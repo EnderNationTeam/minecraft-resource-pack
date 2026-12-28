@@ -15,6 +15,8 @@ import { JAVA_BASE_ITEMS, WITHOUT_GEYSER_MAPPING } from "./java-base-items.mjs";
 const MAPPINGS = "geysermc/geyser_mappings.json";
 const ITEM_TEXTURES = "bedrock/textures/item_texture.json";
 const BASE_ITEMS = "scripts/java-base-items.mjs";
+const ATTACHABLES = "bedrock/attachables";
+const ARMOR_ITEM = /_(helmet|chestplate|leggings|boots)$/;
 
 const errors = [];
 
@@ -45,6 +47,17 @@ function packItemModels() {
         );
 }
 
+/** Bedrock draws a worn custom item only through its attachable; without one the armor would be invisible. */
+function checkAttachable(key, identifier) {
+    const file = `${ATTACHABLES}/${identifier.replace(":", ".").replaceAll("/", "_")}.json`;
+    const found =
+        statSync(file, { throwIfNoEntry: false }) &&
+        readJson(file)["minecraft:attachable"]?.description?.identifier;
+    if (found !== identifier) {
+        fail(MAPPINGS, key, `armor without attachable ${file}`);
+    }
+}
+
 /** Definitions under the wrong Java item, duplicate identifiers, missing icons; returns the mapped pairs. */
 function checkDefinitions(mappings, icons) {
     const mapped = new Set();
@@ -68,6 +81,7 @@ function checkDefinitions(mappings, icons) {
                     `icon "${iconOf(definition)}" missing in ${ITEM_TEXTURES}`,
                 );
             }
+            if (ARMOR_ITEM.test(javaItem)) checkAttachable(key, identifier);
             if (!model) continue;
             mapped.add(`${model} ${javaItem}`);
             const bases = JAVA_BASE_ITEMS[model];

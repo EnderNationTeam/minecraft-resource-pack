@@ -1,0 +1,14 @@
+{
+    "layers": {
+        "humanoid": [
+            {
+                "texture": "enderguns:diamond"
+            }
+        ],
+        "humanoid_leggings": [
+            {
+                "texture": "enderguns:diamond"
+            }
+        ]
+    }
+}

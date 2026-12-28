@@ -415,6 +415,90 @@
                 "model": "lobby:item/navigator/spawn",
                 "type": "definition"
             }
+        ],
+        "minecraft:iron_helmet": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/iron_helmet",
+                "model": "enderguns:item/armor/iron_helmet",
+                "type": "definition"
+            }
+        ],
+        "minecraft:iron_chestplate": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/iron_chestplate",
+                "model": "enderguns:item/armor/iron_chestplate",
+                "type": "definition"
+            }
+        ],
+        "minecraft:iron_leggings": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/iron_leggings",
+                "model": "enderguns:item/armor/iron_leggings",
+                "type": "definition"
+            }
+        ],
+        "minecraft:iron_boots": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/iron_boots",
+                "model": "enderguns:item/armor/iron_boots",
+                "type": "definition"
+            }
+        ],
+        "minecraft:diamond_helmet": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/diamond_helmet",
+                "model": "enderguns:item/armor/diamond_helmet",
+                "type": "definition"
+            }
+        ],
+        "minecraft:diamond_chestplate": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/diamond_chestplate",
+                "model": "enderguns:item/armor/diamond_chestplate",
+                "type": "definition"
+            }
+        ],
+        "minecraft:diamond_leggings": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/diamond_leggings",
+                "model": "enderguns:item/armor/diamond_leggings",
+                "type": "definition"
+            }
+        ],
+        "minecraft:diamond_boots": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/diamond_boots",
+                "model": "enderguns:item/armor/diamond_boots",
+                "type": "definition"
+            }
+        ],
+        "minecraft:netherite_helmet": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/netherite_helmet",
+                "model": "enderguns:item/armor/netherite_helmet",
+                "type": "definition"
+            }
+        ],
+        "minecraft:netherite_chestplate": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/netherite_chestplate",
+                "model": "enderguns:item/armor/netherite_chestplate",
+                "type": "definition"
+            }
+        ],
+        "minecraft:netherite_leggings": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/netherite_leggings",
+                "model": "enderguns:item/armor/netherite_leggings",
+                "type": "definition"
+            }
+        ],
+        "minecraft:netherite_boots": [
+            {
+                "bedrock_identifier": "enderguns:item/armor/netherite_boots",
+                "model": "enderguns:item/armor/netherite_boots",
+                "type": "definition"
+            }
         ]
     }
 }

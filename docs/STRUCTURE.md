@@ -106,6 +106,19 @@ Der Hexentrank `enderguns:item/utilities/witch_potion` (Grundmaterial Erfahrungs
 aufsteigende Blasen); Bedrock zeigt das erste Bild, weil Item-Icons dort nicht animiert sind. Das allgemeine Bild der
 Erfahrungsflasche unter `minecraft/` bleibt für die anderen Server.
 
+## Eigene Rüstung
+
+EnderGuns-Rüstung aus Eisen, Diamant und Netherit (Leder und Gold bleiben wie in Minecraft). Getragen: Equipment-Asset
+`java/assets/enderguns/equipment/<iron|diamond|netherite>.json` mit Texturen unter `textures/entity/equipment/humanoid/`
+und `humanoid_leggings/` (128×64, doppelte Vanilla-Auflösung), das Plugin setzt es über `equippable`. Im Inventar:
+`item_model` `enderguns:item/armor/<stufe>_<teil>` (32×32). Bedrock: Attachable
+`bedrock/attachables/enderguns.item_armor_<stufe>_<teil>.json` (Aufbau wie bei GeyserMC Rainbow), Texturen unter
+`bedrock/textures/models/armor/`, Mapping unter dem Vanilla-Rüstungsteil. Alle diese Dateien außer Mappings,
+`item_texture.json` und `java-base-items.mjs` schreibt `scripts/generate_armor.py`; nach einer Änderung neu erzeugen.
+Ohne Mapping zeigt Bedrock die normale Rüstung der Stufe; ein Mapping ohne Attachable wäre unsichtbar und wird von
+`pnpm check:geyser` abgelehnt. Java-Clients ohne dieses Pack sehen die getragene Rüstung gar nicht: Das Pack muss
+beim Spieler sein, bevor das Plugin die Rüstung umstellt.
+
 ## Geyser-Mappings
 
 `geysermc/geyser_mappings.json` (Format 2) nutzt eine Definition nur, wenn **Java-Grundmaterial und `item_model`** passen:
@@ -134,6 +147,7 @@ aus `JAVA_BASE_ITEMS` sein, sonst zeigt Bedrock das nackte Java-Item. Beispiele 
 | `scripts/check-pack.mjs`              | `pnpm check:pack` (Teil von `pnpm test`)                                                 | Versionsgleichheit `package.json`/`bedrock/manifest.json`, Verweise auf Texturen/Modelle/Sounds, Glyph-Escapes                                                                   |
 | `scripts/check-geyser-mappings.mjs`   | `pnpm check:geyser` (Teil von `pnpm test`)                                               | Geyser-Mappings gegen `scripts/java-base-items.mjs`: richtiges Grundmaterial, jedes Paar vorhanden, eindeutige Kennungen, Icon in `item_texture.json`, jedes Pack-Modell erfasst |
 | `scripts/generate_glyph_e2.py`        | `pnpm generate:glyph:e2`                                                                 | `bedrock/font/glyph_E2.png` (Zeichen U+E2xx) aus den Bitmap-Zeichen in `java/assets/minecraft/font/default.json`; braucht Python 3 und ImageMagick (`magick`)                    |
+| `scripts/generate_armor.py`           | `python3 scripts/generate_armor.py`, dann `pnpm format`                                  | Texturen, Equipment-Assets, Item-Modelle und Bedrock-Attachables der eigenen Rüstung; braucht Python 3 und Pillow                                                                |
 | `scripts/generate_flat_attachable.py` | `python3 scripts/generate_flat_attachable.py item/utilities/molotov`, dann `pnpm format` | Bedrock-Attachable, Geometrie und Animation eines flachen Items mit einer Textur größer als 16×16; braucht Python 3 und Pillow                                                   |
 
 ## `.rpo`-Dateien
